@@ -291,6 +291,9 @@
   "key": "Disconnecting"
  },
  {
+  "key": "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension."
+ },
+ {
   "key": "Don't change DNS"
  },
  {
@@ -682,6 +685,9 @@
  },
  {
   "key": "Signing in needs a client certificate or a password."
+ },
+ {
+  "key": "Skip automatic server certificate check"
  },
  {
   "key": "Some settings are set by your administrator."

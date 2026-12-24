@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Mac이 잠자기 상태가 되면 연결 해제하고 깨어나면 다시 연결";
 "Disconnected" = "연결 해제됨";
 "Disconnecting" = "연결 해제 중";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "프로필에 없을 때 remote-cert-tls server를 자동으로 추가하지 않습니다. Key Usage 확장이 없는 구형 서버 전용입니다.";
 "Don't change DNS" = "DNS 변경 안 함";
 "Duplicate" = "복제";
 "Edit" = "편집";
@@ -227,6 +228,7 @@
 "Show the status window" = "상태 창 표시";
 "Sign in to This Network…" = "이 네트워크에 로그인…";
 "Signing in needs a client certificate or a password." = "로그인하려면 클라이언트 인증서 또는 암호가 필요합니다.";
+"Skip automatic server certificate check" = "자동 서버 인증서 검사 건너뛰기";
 "Some settings are set by your administrator." = "일부 설정은 관리자가 지정했습니다.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "도메인별 DNS 분할: 서버의 도메인만 해당 DNS로 보냄";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "시스템 시작 시 실행됩니다. 연결 설정은 관리자가 %@에서 지정합니다.";

@@ -278,6 +278,7 @@ final class AppController: NSObject, NSMenuDelegate {
 
     private func wireOptions() {
         manager.splitDNS = { [weak self] p in self?.options.options(p.id).splitDNS ?? false }
+        manager.skipServerCertCheck = { [weak self] p in self?.options.options(p.id).skipServerCertCheck ?? false }
         manager.dnsDomains = { [weak self] p in self?.options.options(p.id).serverDNSDomains ?? [] }
         manager.appendLog = { [weak self] in self?.settingsStore.settings.logAppend ?? false }
         // Before any start, whichever way it comes (menu, command line, auto-connect, wake): the certificate.

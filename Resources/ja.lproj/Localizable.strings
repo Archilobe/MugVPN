@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Macのスリープ時に切断し、スリープ解除時に再接続";
 "Disconnected" = "切断";
 "Disconnecting" = "切断中";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "プロファイルに指定がない場合でも remote-cert-tls server を自動追加しません。Key Usage 拡張のない古いサーバー専用です。";
 "Don't change DNS" = "DNSを変更しない";
 "Duplicate" = "複製";
 "Edit" = "編集";
@@ -227,6 +228,7 @@
 "Show the status window" = "ステータスウインドウを表示";
 "Sign in to This Network…" = "このネットワークにサインイン…";
 "Signing in needs a client certificate or a password." = "サインインにはクライアント証明書またはパスワードが必要です。";
+"Skip automatic server certificate check" = "サーバー証明書の自動検証をスキップ";
 "Some settings are set by your administrator." = "一部の設定は管理者によって設定されています。";
 "Split DNS by Domain: only the server's domains go to its DNS" = "ドメイン別にDNSを分割: サーバーのドメインのみをその DNS に送信";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "起動時にシステムが開始します。接続設定は管理者が %@ で指定します。";

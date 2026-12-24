@@ -119,7 +119,9 @@
   "Privacy Policy": "Zásady ochrany soukromí",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN na vašem Macu nastaví VPN. Dokud je připojení aktivní, jeho provoz jde přes VPN na server z vašeho profilu, který provozuje ten, kdo tu VPN spravuje, ne autoři MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN nesbírá žádná data a autorům nic neposílá: žádná analytika, žádný účet. Vaše profily, uložená hesla a protokoly zůstávají na Macu; heslo jde jen na VPN server, pro který je, když si o něj řekne.",
-  "MugVPN's authors never sell, use or share any data about you.": "Autoři MugVPN nikdy neprodávají, nepoužívají ani nesdílejí žádná data o vás."
+  "MugVPN's authors never sell, use or share any data about you.": "Autoři MugVPN nikdy neprodávají, nepoužívají ani nesdílejí žádná data o vás.",
+  "Skip automatic server certificate check": "Přeskočit automatickou kontrolu certifikátu serveru",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nepřidávat remote-cert-tls server, pokud ho profil neuvádí. Jen pro starší servery, jejichž certifikát nemá rozšíření Key Usage."
  },
  "de": {
   "OK": "OK",
@@ -241,7 +243,9 @@
   "Privacy Policy": "Datenschutzerklärung",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN richtet auf Ihrem Mac ein VPN ein. Solange eine Verbindung besteht, geht ihr Verkehr durch das VPN zum Server in Ihrem Profil, betrieben von dem, der dieses VPN betreibt, nicht von den Autoren von MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN sammelt keine Daten und sendet seinen Autoren nichts: keine Analyse, kein Konto. Ihre Profile, gesicherten Passwörter und Protokolle bleiben auf Ihrem Mac; ein Passwort geht nur an den VPN-Server, für den es ist, wenn er danach fragt.",
-  "MugVPN's authors never sell, use or share any data about you.": "Die Autoren von MugVPN verkaufen, nutzen oder teilen niemals Daten über Sie."
+  "MugVPN's authors never sell, use or share any data about you.": "Die Autoren von MugVPN verkaufen, nutzen oder teilen niemals Daten über Sie.",
+  "Skip automatic server certificate check": "Automatische Serverzertifikatsprüfung überspringen",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "remote-cert-tls server nicht hinzufügen, wenn das Profil es auslässt. Nur für ältere Server, deren Zertifikat keine Key-Usage-Erweiterung hat."
  },
  "da": {
   "OK": "OK",
@@ -363,7 +367,9 @@
   "Privacy Policy": "Privatlivspolitik",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN opsætter et VPN på din Mac. Mens en forbindelse er oppe, går dens trafik gennem VPN'et til serveren i din profil, drevet af den, der driver det VPN, ikke af MugVPN's forfattere.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN indsamler ingen data og sender intet til sine forfattere: ingen analyse, ingen konto. Dine profiler, gemte adgangskoder og logge bliver på din Mac; en adgangskode går kun til den VPN-server, den er til, når den beder om den.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN's forfattere sælger, bruger eller deler aldrig data om dig."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN's forfattere sælger, bruger eller deler aldrig data om dig.",
+  "Skip automatic server certificate check": "Spring automatisk kontrol af servercertifikat over",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Tilføj ikke remote-cert-tls server, når profilen udelader det. Kun til ældre servere, hvis certifikat mangler en Key Usage-udvidelse."
  },
  "el": {
   "OK": "OK",
@@ -485,7 +491,9 @@
   "Privacy Policy": "Πολιτική απορρήτου",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "Το MugVPN ρυθμίζει ένα VPN στο Mac σας. Όσο μια σύνδεση είναι ενεργή, η κίνησή της περνά μέσω του VPN στον διακομιστή του προφίλ σας, που τον λειτουργεί όποιος λειτουργεί αυτό το VPN, όχι οι δημιουργοί του MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "Το MugVPN δεν συλλέγει δεδομένα και δεν στέλνει τίποτα στους δημιουργούς του: καμία ανάλυση, κανένας λογαριασμός. Τα προφίλ, οι αποθηκευμένοι κωδικοί και τα αρχεία καταγραφής μένουν στο Mac σας· ένας κωδικός πηγαίνει μόνο στον διακομιστή VPN για τον οποίο είναι, όταν τον ζητήσει.",
-  "MugVPN's authors never sell, use or share any data about you.": "Οι δημιουργοί του MugVPN δεν πωλούν, δεν χρησιμοποιούν και δεν μοιράζονται ποτέ δεδομένα για εσάς."
+  "MugVPN's authors never sell, use or share any data about you.": "Οι δημιουργοί του MugVPN δεν πωλούν, δεν χρησιμοποιούν και δεν μοιράζονται ποτέ δεδομένα για εσάς.",
+  "Skip automatic server certificate check": "Παράλειψη αυτόματου ελέγχου πιστοποιητικού διακομιστή",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Να μην προστίθεται το remote-cert-tls server όταν το παραλείπει το προφίλ. Μόνο για παλαιούς διακομιστές των οποίων το πιστοποιητικό δεν έχει επέκταση Key Usage."
  },
  "es": {
   "OK": "Aceptar",
@@ -607,7 +615,9 @@
   "Privacy Policy": "Política de privacidad",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN configura una VPN en tu Mac. Mientras una conexión está activa, su tráfico pasa por la VPN hasta el servidor de tu perfil, gestionado por quien gestiona esa VPN, no por los autores de MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN no recopila datos ni envía nada a sus autores: sin analítica, sin cuenta. Tus perfiles, contraseñas guardadas y registros se quedan en tu Mac; una contraseña solo va al servidor VPN para el que es, cuando la pide.",
-  "MugVPN's authors never sell, use or share any data about you.": "Los autores de MugVPN nunca venden, usan ni comparten ningún dato sobre ti."
+  "MugVPN's authors never sell, use or share any data about you.": "Los autores de MugVPN nunca venden, usan ni comparten ningún dato sobre ti.",
+  "Skip automatic server certificate check": "Omitir la comprobación automática del certificado del servidor",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "No añadir remote-cert-tls server cuando el perfil lo omite. Solo para servidores antiguos cuyo certificado carece de extensión Key Usage."
  },
  "fa": {
   "OK": "تأیید",
@@ -729,7 +739,9 @@
   "Privacy Policy": "سیاست حریم خصوصی",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN یک VPN روی Mac شما راه‌اندازی می‌کند. تا وقتی اتصالی برقرار است، ترافیک آن از راه VPN به سرور پروفایل شما می‌رود که گردانندهٔ همان VPN آن را اداره می‌کند، نه نویسندگان MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN هیچ داده‌ای جمع نمی‌کند و چیزی برای نویسندگانش نمی‌فرستد: نه تحلیل، نه حساب کاربری. پروفایل‌ها، گذرواژه‌های ذخیره‌شده و گزارش‌ها روی Mac شما می‌مانند؛ هر گذرواژه فقط وقتی سرور VPN مربوط به آن بخواهد، برای همان سرور فرستاده می‌شود.",
-  "MugVPN's authors never sell, use or share any data about you.": "نویسندگان MugVPN هرگز هیچ داده‌ای دربارهٔ شما را نمی‌فروشند، به کار نمی‌برند یا با کسی به اشتراک نمی‌گذارند."
+  "MugVPN's authors never sell, use or share any data about you.": "نویسندگان MugVPN هرگز هیچ داده‌ای دربارهٔ شما را نمی‌فروشند، به کار نمی‌برند یا با کسی به اشتراک نمی‌گذارند.",
+  "Skip automatic server certificate check": "رد کردن بررسی خودکار گواهی سرور",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "وقتی نمایه آن را ندارد، remote-cert-tls server اضافه نشود. فقط برای سرورهای قدیمی که گواهی آن‌ها افزونه Key Usage ندارد."
  },
  "fi": {
   "OK": "OK",
@@ -851,7 +863,9 @@
   "Privacy Policy": "Tietosuojakäytäntö",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN määrittää Maciisi VPN:n. Kun yhteys on päällä, sen liikenne kulkee VPN:n kautta profiilisi palvelimelle, jota ylläpitää kyseisen VPN:n ylläpitäjä, ei MugVPN:n tekijät.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN ei kerää tietoja eikä lähetä mitään tekijöilleen: ei analytiikkaa, ei tiliä. Profiilisi, tallennetut salasanat ja lokit pysyvät Macissasi; salasana menee vain sille VPN-palvelimelle, jota varten se on, kun se pyytää sitä.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN:n tekijät eivät koskaan myy, käytä tai jaa sinua koskevia tietoja."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN:n tekijät eivät koskaan myy, käytä tai jaa sinua koskevia tietoja.",
+  "Skip automatic server certificate check": "Ohita palvelinvarmenteen automaattinen tarkistus",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Älä lisää asetusta remote-cert-tls server, kun profiili jättää sen pois. Vain vanhoille palvelimille, joiden varmenteesta puuttuu Key Usage -laajennus."
  },
  "fr": {
   "OK": "OK",
@@ -973,7 +987,9 @@
   "Privacy Policy": "Politique de confidentialité",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN configure un VPN sur votre Mac. Tant qu’une connexion est active, son trafic passe par le VPN jusqu’au serveur de votre profil, géré par celui qui gère ce VPN, et non par les auteurs de MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN ne collecte aucune donnée et n’envoie rien à ses auteurs : pas d’analyse, pas de compte. Vos profils, mots de passe enregistrés et journaux restent sur votre Mac ; un mot de passe ne va qu’au serveur VPN auquel il est destiné, quand il le demande.",
-  "MugVPN's authors never sell, use or share any data about you.": "Les auteurs de MugVPN ne vendent, n’utilisent ni ne partagent jamais aucune donnée vous concernant."
+  "MugVPN's authors never sell, use or share any data about you.": "Les auteurs de MugVPN ne vendent, n’utilisent ni ne partagent jamais aucune donnée vous concernant.",
+  "Skip automatic server certificate check": "Ignorer la vérification automatique du certificat du serveur",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ne pas ajouter remote-cert-tls server lorsque le profil l'omet. Uniquement pour les anciens serveurs dont le certificat n'a pas d'extension Key Usage."
  },
  "it": {
   "OK": "OK",
@@ -1095,7 +1111,9 @@
   "Privacy Policy": "Informativa sulla privacy",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN configura una VPN sul tuo Mac. Finché una connessione è attiva, il suo traffico passa attraverso la VPN fino al server del tuo profilo, gestito da chi gestisce quella VPN, non dagli autori di MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN non raccoglie dati e non invia nulla ai suoi autori: niente analisi, nessun account. I tuoi profili, le password salvate e i registri restano sul Mac; una password va solo al server VPN a cui è destinata, quando la chiede.",
-  "MugVPN's authors never sell, use or share any data about you.": "Gli autori di MugVPN non vendono, usano o condividono mai alcun dato su di te."
+  "MugVPN's authors never sell, use or share any data about you.": "Gli autori di MugVPN non vendono, usano o condividono mai alcun dato su di te.",
+  "Skip automatic server certificate check": "Salta il controllo automatico del certificato del server",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Non aggiungere remote-cert-tls server quando il profilo lo omette. Solo per server datati il cui certificato non ha l'estensione Key Usage."
  },
  "ja": {
   "OK": "OK",
@@ -1217,7 +1235,9 @@
   "Privacy Policy": "プライバシーポリシー",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPNはこのMacにVPNを設定します。接続中は、その通信がVPNを通ってプロファイルのサーバに送られます。サーバを運営するのはそのVPNの運営者であり、MugVPNの作者ではありません。",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPNはデータを収集せず、作者に何も送りません。分析もアカウントもありません。プロファイル、保存したパスワード、ログはMacに残ります。パスワードは、それを使うVPNサーバが求めたときにだけ、そのサーバに送られます。",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPNの作者は、あなたに関するデータを販売、利用、共有することはありません。"
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPNの作者は、あなたに関するデータを販売、利用、共有することはありません。",
+  "Skip automatic server certificate check": "サーバー証明書の自動検証をスキップ",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "プロファイルに指定がない場合でも remote-cert-tls server を自動追加しません。Key Usage 拡張のない古いサーバー専用です。"
  },
  "ko": {
   "OK": "확인",
@@ -1339,7 +1359,9 @@
   "Privacy Policy": "개인정보 처리방침",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN은 Mac에 VPN을 설정합니다. 연결된 동안 그 트래픽은 VPN을 통해 프로필의 서버로 가며, 그 서버는 MugVPN 작성자가 아니라 해당 VPN의 운영자가 운영합니다.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN은 데이터를 수집하지 않으며 작성자에게 아무것도 보내지 않습니다. 분석도 계정도 없습니다. 프로필, 저장된 암호, 로그는 Mac에 남고, 암호는 해당 VPN 서버가 요청할 때 그 서버에만 전송됩니다.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 작성자는 사용자에 관한 데이터를 절대 판매, 사용 또는 공유하지 않습니다."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 작성자는 사용자에 관한 데이터를 절대 판매, 사용 또는 공유하지 않습니다.",
+  "Skip automatic server certificate check": "자동 서버 인증서 검사 건너뛰기",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "프로필에 없을 때 remote-cert-tls server를 자동으로 추가하지 않습니다. Key Usage 확장이 없는 구형 서버 전용입니다."
  },
  "nl": {
   "OK": "OK",
@@ -1461,7 +1483,9 @@
   "Privacy Policy": "Privacybeleid",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN stelt een VPN in op je Mac. Zolang een verbinding actief is, gaat het verkeer via de VPN naar de server in je profiel, beheerd door wie die VPN beheert, niet door de makers van MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN verzamelt geen gegevens en stuurt niets naar de makers: geen analyse, geen account. Je profielen, bewaarde wachtwoorden en logboeken blijven op je Mac; een wachtwoord gaat alleen naar de VPN-server waarvoor het is, als die erom vraagt.",
-  "MugVPN's authors never sell, use or share any data about you.": "De makers van MugVPN verkopen, gebruiken of delen nooit gegevens over jou."
+  "MugVPN's authors never sell, use or share any data about you.": "De makers van MugVPN verkopen, gebruiken of delen nooit gegevens over jou.",
+  "Skip automatic server certificate check": "Automatische controle van servercertificaat overslaan",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Voeg remote-cert-tls server niet toe wanneer het profiel dit weglaat. Alleen voor verouderde servers waarvan het certificaat geen Key Usage-extensie heeft."
  },
  "nb": {
   "OK": "OK",
@@ -1583,7 +1607,9 @@
   "Privacy Policy": "Personvernerklæring",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN setter opp et VPN på Macen din. Mens en tilkobling er oppe, går trafikken gjennom VPN-et til serveren i profilen din, drevet av den som driver det VPN-et, ikke av MugVPNs forfattere.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN samler ingen data og sender ingenting til forfatterne: ingen analyse, ingen konto. Profilene, de lagrede passordene og loggene blir på Macen; et passord går bare til VPN-serveren det er for, når den ber om det.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPNs forfattere selger, bruker eller deler aldri data om deg."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPNs forfattere selger, bruker eller deler aldri data om deg.",
+  "Skip automatic server certificate check": "Hopp over automatisk kontroll av tjenersertifikat",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ikke legg til remote-cert-tls server når profilen utelater det. Bare for eldre tjenere der sertifikatet mangler en Key Usage-utvidelse."
  },
  "pl": {
   "OK": "OK",
@@ -1705,7 +1731,9 @@
   "Privacy Policy": "Polityka prywatności",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN konfiguruje VPN na Twoim Macu. Gdy połączenie jest aktywne, jego ruch idzie przez VPN do serwera z Twojego profilu, prowadzonego przez tego, kto prowadzi ten VPN, a nie przez autorów MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN nie zbiera danych i nic nie wysyła swoim autorom: bez analityki, bez konta. Profile, zapisane hasła i dzienniki zostają na Macu; hasło trafia tylko do serwera VPN, dla którego jest, gdy ten o nie poprosi.",
-  "MugVPN's authors never sell, use or share any data about you.": "Autorzy MugVPN nigdy nie sprzedają, nie wykorzystują ani nie udostępniają żadnych danych o Tobie."
+  "MugVPN's authors never sell, use or share any data about you.": "Autorzy MugVPN nigdy nie sprzedają, nie wykorzystują ani nie udostępniają żadnych danych o Tobie.",
+  "Skip automatic server certificate check": "Pomiń automatyczną weryfikację certyfikatu serwera",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nie dodawaj remote-cert-tls server, gdy profil go nie zawiera. Tylko dla starszych serwerów, których certyfikat nie ma rozszerzenia Key Usage."
  },
  "pt-BR": {
   "OK": "OK",
@@ -1827,7 +1855,9 @@
   "Privacy Policy": "Política de privacidade",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "O MugVPN configura uma VPN no seu Mac. Enquanto uma conexão está ativa, o tráfego dela passa pela VPN até o servidor do seu perfil, operado por quem opera essa VPN, não pelos autores do MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "O MugVPN não coleta dados e não envia nada aos seus autores: sem análise, sem conta. Seus perfis, senhas salvas e registros ficam no seu Mac; uma senha só vai para o servidor VPN a que se destina, quando ele a pede.",
-  "MugVPN's authors never sell, use or share any data about you.": "Os autores do MugVPN nunca vendem, usam ou compartilham dados sobre você."
+  "MugVPN's authors never sell, use or share any data about you.": "Os autores do MugVPN nunca vendem, usam ou compartilham dados sobre você.",
+  "Skip automatic server certificate check": "Ignorar verificação automática do certificado do servidor",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Não adicionar remote-cert-tls server quando o perfil o omite. Apenas para servidores antigos cujo certificado não possui extensão Key Usage."
  },
  "ru": {
   "OK": "ОК",
@@ -1949,7 +1979,9 @@
   "Privacy Policy": "Политика конфиденциальности",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN настраивает VPN на вашем Mac. Пока подключение активно, его трафик идёт через VPN на сервер из вашего профиля; этим сервером управляет тот, кто управляет этим VPN, а не авторы MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN не собирает данных и ничего не отправляет своим авторам: ни аналитики, ни учётной записи. Ваши профили, сохранённые пароли и журналы остаются на Mac; пароль уходит только тому VPN-серверу, для которого он предназначен, когда сервер его запрашивает.",
-  "MugVPN's authors never sell, use or share any data about you.": "Авторы MugVPN никогда не продают, не используют и не передают никакие данные о вас."
+  "MugVPN's authors never sell, use or share any data about you.": "Авторы MugVPN никогда не продают, не используют и не передают никакие данные о вас.",
+  "Skip automatic server certificate check": "Пропускать автоматическую проверку сертификата сервера",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не добавлять remote-cert-tls server, если его нет в профиле. Только для устаревших серверов, у сертификата которых нет расширения Key Usage."
  },
  "sv": {
   "OK": "OK",
@@ -2071,7 +2103,9 @@
   "Privacy Policy": "Integritetspolicy",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN ställer in ett VPN på din Mac. Medan en anslutning är uppe går dess trafik genom VPN:et till servern i din profil, som drivs av den som driver det VPN:et, inte av MugVPN:s upphovspersoner.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN samlar inga data och skickar inget till sina upphovspersoner: ingen analys, inget konto. Dina profiler, sparade lösenord och loggar stannar på din Mac; ett lösenord går bara till den VPN-server det är till för, när den ber om det.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN:s upphovspersoner säljer, använder eller delar aldrig några data om dig."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN:s upphovspersoner säljer, använder eller delar aldrig några data om dig.",
+  "Skip automatic server certificate check": "Hoppa över automatisk kontroll av servercertifikat",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Lägg inte till remote-cert-tls server när profilen utelämnar det. Endast för äldre servrar vars certifikat saknar Key Usage-tillägg."
  },
  "tr": {
   "OK": "Tamam",
@@ -2193,7 +2227,9 @@
   "Privacy Policy": "Gizlilik Politikası",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN, Mac’inizde bir VPN kurar. Bir bağlantı açıkken trafiği VPN üzerinden profilinizdeki sunucuya gider; o sunucuyu MugVPN’in yazarları değil, o VPN’i işleten kişi işletir.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN veri toplamaz ve yazarlarına hiçbir şey göndermez: analiz yok, hesap yok. Profilleriniz, kaydedilmiş parolalarınız ve günlükleriniz Mac’inizde kalır; bir parola yalnızca ait olduğu VPN sunucusu istediğinde ona gider.",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN’in yazarları sizinle ilgili hiçbir veriyi asla satmaz, kullanmaz veya paylaşmaz."
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN’in yazarları sizinle ilgili hiçbir veriyi asla satmaz, kullanmaz veya paylaşmaz.",
+  "Skip automatic server certificate check": "Otomatik sunucu sertifikası denetimini atla",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Profilde yer almadığında remote-cert-tls server ekleme. Yalnızca sertifikasında Key Usage uzantısı olmayan eski sunucular içindir."
  },
  "uk": {
   "OK": "OK",
@@ -2315,7 +2351,9 @@
   "Privacy Policy": "Політика конфіденційності",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN налаштовує VPN на вашому Mac. Поки з’єднання активне, його трафік іде через VPN до сервера з вашого профілю; цим сервером керує той, хто керує цим VPN, а не автори MugVPN.",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN не збирає даних і нічого не надсилає своїм авторам: ні аналітики, ні облікового запису. Ваші профілі, збережені паролі та журнали залишаються на Mac; пароль надходить лише тому VPN-серверу, для якого він призначений, коли сервер його запитує.",
-  "MugVPN's authors never sell, use or share any data about you.": "Автори MugVPN ніколи не продають, не використовують і не передають жодних даних про вас."
+  "MugVPN's authors never sell, use or share any data about you.": "Автори MugVPN ніколи не продають, не використовують і не передають жодних даних про вас.",
+  "Skip automatic server certificate check": "Пропускати автоматичну перевірку сертифіката сервера",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не додавати remote-cert-tls server, якщо його немає в профілі. Лише для застарілих серверів, сертифікат яких не має розширення Key Usage."
  },
  "zh-Hans": {
   "OK": "好",
@@ -2437,7 +2475,9 @@
   "Privacy Policy": "隐私政策",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN 会在你的 Mac 上设置 VPN。连接期间，其流量经由 VPN 发送到你的配置文件中的服务器；该服务器由运营该 VPN 的人运营，而不是 MugVPN 的作者。",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN 不收集任何数据，也不向其作者发送任何内容：没有分析，没有账户。你的配置文件、已存储的密码和日志都留在你的 Mac 上；密码只会在对应的 VPN 服务器要求时发送给该服务器。",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者绝不出售、使用或共享任何关于你的数据。"
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者绝不出售、使用或共享任何关于你的数据。",
+  "Skip automatic server certificate check": "跳过自动服务器证书检查",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "配置文件未指定时，不自动添加 remote-cert-tls server。仅用于证书缺少 Key Usage 扩展的旧服务器。"
  },
  "zh-Hant": {
   "OK": "好",
@@ -2559,6 +2599,8 @@
   "Privacy Policy": "隱私權政策",
   "MugVPN sets up a VPN on your Mac. While a connection is up, its traffic goes through the VPN to the server in your profile, run by whoever runs that VPN, not by MugVPN's authors.": "MugVPN 會在你的 Mac 上設定 VPN。連線期間，其流量經由 VPN 傳送到你描述檔中的伺服器；該伺服器由營運該 VPN 的人營運，而非 MugVPN 的作者。",
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN 不收集任何資料，也不向其作者傳送任何內容：沒有分析，沒有帳號。你的描述檔、已儲存的密碼與記錄都留在你的 Mac 上；密碼只會在對應的 VPN 伺服器要求時傳送給該伺服器。",
-  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者絕不出售、使用或分享任何關於你的資料。"
+  "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者絕不出售、使用或分享任何關於你的資料。",
+  "Skip automatic server certificate check": "略過自動伺服器憑證檢查",
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "設定檔未指定時，不自動加入 remote-cert-tls server。僅適用於憑證缺少 Key Usage 擴充欄位的舊伺服器。"
  }
 }

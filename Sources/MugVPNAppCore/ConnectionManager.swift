@@ -204,6 +204,8 @@ public final class ConnectionManager {
     public var profileSettings: ((Profile) -> ConnectionSettings)?
     /// Profiles whose pushed DNS domains become split domains (NET-04).
     public var splitDNS: (Profile) -> Bool = { _ in false }
+    /// Profiles that skip MugVPN's automatic `--remote-cert-tls server` check (legacy servers).
+    public var skipServerCertCheck: (Profile) -> Bool = { _ in false }
     /// The domains a profile's options list for the server's DNS.
     public var dnsDomains: (Profile) -> [String] = { _ in [] }
     /// Settings > Append to the log.
@@ -452,6 +454,7 @@ public final class ConnectionManager {
             return fail(profile.id, "\(error)")
         }
         bundle.splitDNS = splitDNS(profile)
+        bundle.skipServerCertCheck = skipServerCertCheck(profile)
         bundle.dnsDomains = dnsDomains(profile)
         bundle.profileID = profile.id
         bundle.appendLog = appendLog()

@@ -23,10 +23,12 @@ public struct ProfileOptions: Codable, Equatable, Sendable {
     public var dnsOnlyTunnel = true
     /// The server's DNS only for these domains (empty: as the server says).
     public var serverDNSDomains: [String] = []
+    /// Do not append `--remote-cert-tls server` when the profile omits a server role check (legacy servers).
+    public var skipServerCertCheck = false
     public init() {}
 
     enum CodingKeys: String, CodingKey {
-        case autoConnect, splitDNS, silent, proxy, disconnectOnSleep, killSwitch, blockIPv6, dnsOnlyTunnel, serverDNSDomains
+        case autoConnect, splitDNS, silent, proxy, disconnectOnSleep, killSwitch, blockIPv6, dnsOnlyTunnel, serverDNSDomains, skipServerCertCheck
     }
 
     /// A persistent profile: what the helper applies (its settings beside it in config-auto) in
@@ -37,6 +39,7 @@ public struct ProfileOptions: Codable, Equatable, Sendable {
         o.killSwitch = s.protection.killSwitch
         o.blockIPv6 = s.protection.blockIPv6
         o.dnsOnlyTunnel = s.protection.dnsOnlyTunnel
+        o.skipServerCertCheck = s.skipServerCertCheck
         o.proxy = .global
         o.disconnectOnSleep = false
         return o
@@ -55,6 +58,7 @@ public struct ProfileOptions: Codable, Equatable, Sendable {
         blockIPv6 = try c.decodeIfPresent(Bool.self, forKey: .blockIPv6) ?? d.blockIPv6
         serverDNSDomains = try c.decodeIfPresent([String].self, forKey: .serverDNSDomains) ?? []
         dnsOnlyTunnel = try c.decodeIfPresent(Bool.self, forKey: .dnsOnlyTunnel) ?? d.dnsOnlyTunnel
+        skipServerCertCheck = try c.decodeIfPresent(Bool.self, forKey: .skipServerCertCheck) ?? d.skipServerCertCheck
     }
 }
 

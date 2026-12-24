@@ -91,9 +91,11 @@ public struct ProtectionOptions: Codable, Equatable, Sendable {
 public struct PersistentSettings: Equatable, Sendable {
     public var splitDNS = false
     public var protection = ProtectionOptions()
+    /// Do not append `--remote-cert-tls server` when the profile omits a server role check (legacy servers).
+    public var skipServerCertCheck = false
     public init() {}
 
-    public static let keys = ["split_dns", "kill_switch", "block_ipv6", "dns_only_tunnel", "allow_lan"]
+    public static let keys = ["split_dns", "kill_switch", "block_ipv6", "dns_only_tunnel", "allow_lan", "skip_server_cert_check"]
 
     /// Strict: an unknown key or a value that is not true/false is an error (a typo must not
     /// leave a tunnel without the kill switch its administrator meant).
@@ -113,6 +115,7 @@ public struct PersistentSettings: Equatable, Sendable {
             case "kill_switch": s.protection.killSwitch = b
             case "block_ipv6": s.protection.blockIPv6 = b
             case "dns_only_tunnel": s.protection.dnsOnlyTunnel = b
+            case "skip_server_cert_check": s.skipServerCertCheck = b
             default: s.protection.allowLAN = b
             }
         }
@@ -158,6 +161,8 @@ public struct ProfileBundle: Codable, Sendable {
     public var profileID: String?
     /// The kept log grows by this run instead of being replaced (Settings > Append to the log).
     public var appendLog = false
+    /// Do not append `--remote-cert-tls server` when the profile omits a server role check (legacy servers).
+    public var skipServerCertCheck = false
     /// The most domains for the server's DNS a profile may list.
     public static let maxDNSDomains = 32
 
@@ -178,6 +183,7 @@ public struct ProfileBundle: Codable, Sendable {
         dnsDomains = try c.decodeIfPresent([String].self, forKey: .dnsDomains) ?? []
         profileID = try c.decodeIfPresent(String.self, forKey: .profileID)
         appendLog = try c.decodeIfPresent(Bool.self, forKey: .appendLog) ?? false
+        skipServerCertCheck = try c.decodeIfPresent(Bool.self, forKey: .skipServerCertCheck) ?? false
     }
 }
 

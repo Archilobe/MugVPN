@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Mac 睡眠时断开连接，唤醒后重新连接";
 "Disconnected" = "已断开连接";
 "Disconnecting" = "正在断开连接";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "配置文件未指定时，不自动添加 remote-cert-tls server。仅用于证书缺少 Key Usage 扩展的旧服务器。";
 "Don't change DNS" = "不更改 DNS";
 "Duplicate" = "复制";
 "Edit" = "编辑";
@@ -227,6 +228,7 @@
 "Show the status window" = "显示状态窗口";
 "Sign in to This Network…" = "登录此网络…";
 "Signing in needs a client certificate or a password." = "登录需要客户端证书或密码。";
+"Skip automatic server certificate check" = "跳过自动服务器证书检查";
 "Some settings are set by your administrator." = "部分设置由管理员设置。";
 "Split DNS by Domain: only the server's domains go to its DNS" = "按域名拆分 DNS：仅将服务器的域名发送到其 DNS";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "由系统在启动时启动：其连接设置由管理员在 %@ 中指定。";

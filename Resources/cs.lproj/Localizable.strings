@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Odpojit při uspání Macu, po probuzení znovu připojit";
 "Disconnected" = "Odpojeno";
 "Disconnecting" = "Odpojování";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Nepřidávat remote-cert-tls server, pokud ho profil neuvádí. Jen pro starší servery, jejichž certifikát nemá rozšíření Key Usage.";
 "Don't change DNS" = "Neměnit DNS";
 "Duplicate" = "Duplikovat";
 "Edit" = "Úpravy";
@@ -227,6 +228,7 @@
 "Show the status window" = "Zobrazit okno stavu";
 "Sign in to This Network…" = "Přihlásit se k této síti…";
 "Signing in needs a client certificate or a password." = "Přihlášení vyžaduje klientský certifikát nebo heslo.";
+"Skip automatic server certificate check" = "Přeskočit automatickou kontrolu certifikátu serveru";
 "Some settings are set by your administrator." = "Některá nastavení určuje správce.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Rozdělené DNS podle domén: do DNS serveru jdou jen jeho domény";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Spouští ho systém při startu: jeho nastavení připojení určuje správce v %@.";

@@ -801,6 +801,30 @@ func registerHelperTests() {
                                        files: ["ca.crt": Data(testCA.utf8)]), uid: 501)
         expect(!sys.launched[1].args.contains("--remote-cert-tls"), "its own check is kept")
     }
+    test("HLP-39", "skipServerCertCheck omits the automatic remote-cert-tls server for legacy servers") {
+        let sys = FakeSystem()
+        let h = makeHelper(sys)
+        var b = ProfileBundle(name: "legacy", config: "client\ndev tun\nremote a 1194\nca ca.crt",
+                              files: ["ca.crt": Data(testCA.utf8)])
+        b.skipServerCertCheck = true
+        _ = try h.start(bundle: try JSONEncoder().encode(b), uid: 501)
+        expect(!sys.launched[0].args.contains("--remote-cert-tls"), "automatic check omitted when requested")
+        // An explicit directive inside the profile itself is still preserved in config.ovpn.
+        var explicit = ProfileBundle(name: "explicit", config: "client\ndev tun\nremote a 1194\nca ca.crt\nremote-cert-tls server",
+                                     files: ["ca.crt": Data(testCA.utf8)])
+        explicit.skipServerCertCheck = true
+        _ = try h.start(bundle: try JSONEncoder().encode(explicit), uid: 501)
+        expect(!sys.launched[1].args.contains("--remote-cert-tls"), "not added twice on CLI")
+        let written = String(decoding: sys.files["/L/run/ID2/config.ovpn"]?.data ?? Data(), as: UTF8.self)
+        expect(written.contains("remote-cert-tls \"server\""), "explicit profile directive stays")
+        // Persistent profile with skip_server_cert_check in <name>.json.
+        try sys.makeDirectory("/L/auto", mode: 0o755)
+        try sys.writeFile("/L/auto/legacy.ovpn", Data("client\ndev tun\nremote a 1194\nca ca.crt\n".utf8), mode: 0o600)
+        try sys.writeFile("/L/auto/ca.crt", Data(testCA.utf8), mode: 0o600)
+        try sys.writeFile("/L/auto/legacy.json", Data(#"{"skip_server_cert_check": true}"#.utf8), mode: 0o644)
+        _ = try h.startPersistent(name: "legacy", uid: 0)
+        expect(!sys.launched[2].args.contains("--remote-cert-tls"), "persistent setting skips automatic check")
+    }
     test("HLP-32", "kept logs of one user are bounded") {
         let sys = FakeSystem()
         let h = makeHelper(sys)

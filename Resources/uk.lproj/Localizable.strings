@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Від'єднуватися, коли Mac засинає, і підключатися знову після пробудження";
 "Disconnected" = "Відключено";
 "Disconnecting" = "Відключення";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Не додавати remote-cert-tls server, якщо його немає в профілі. Лише для застарілих серверів, сертифікат яких не має розширення Key Usage.";
 "Don't change DNS" = "Не змінювати DNS";
 "Duplicate" = "Дублювати";
 "Edit" = "Редагування";
@@ -227,6 +228,7 @@
 "Show the status window" = "Показувати вікно статусу";
 "Sign in to This Network…" = "Увійти в цю мережу…";
 "Signing in needs a client certificate or a password." = "Для входу потрібен сертифікат клієнта або пароль.";
+"Skip automatic server certificate check" = "Пропускати автоматичну перевірку сертифіката сервера";
 "Some settings are set by your administrator." = "Деякі параметри встановлено адміністратором.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Розділений DNS за доменами: до DNS сервера йдуть лише його домени";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Запускається системою під час завантаження: параметри підключення задає адміністратор у %@.";

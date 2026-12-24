@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Katkaise yhteys, kun Mac siirtyy nukkumaan, ja yhdistä uudelleen herätessä";
 "Disconnected" = "Yhteys katkaistu";
 "Disconnecting" = "Katkaistaan yhteyttä";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Älä lisää asetusta remote-cert-tls server, kun profiili jättää sen pois. Vain vanhoille palvelimille, joiden varmenteesta puuttuu Key Usage -laajennus.";
 "Don't change DNS" = "Älä muuta DNS:ää";
 "Duplicate" = "Monista";
 "Edit" = "Muokkaa";
@@ -227,6 +228,7 @@
 "Show the status window" = "Näytä tilaikkuna";
 "Sign in to This Network…" = "Kirjaudu tähän verkkoon…";
 "Signing in needs a client certificate or a password." = "Kirjautuminen vaatii asiakasvarmenteen tai salasanan.";
+"Skip automatic server certificate check" = "Ohita palvelinvarmenteen automaattinen tarkistus";
 "Some settings are set by your administrator." = "Järjestelmänvalvoja on määrittänyt osan asetuksista.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Jaettu DNS verkkotunnuksittain: vain palvelimen verkkotunnukset menevät sen DNS:lle";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Järjestelmä käynnistää sen käynnistyksen yhteydessä: ylläpitäjä määrittää yhteysasetukset tiedostossa %@.";

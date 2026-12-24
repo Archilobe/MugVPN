@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Mac uyku moduna geçince bağlantıyı kes, uyanınca yeniden bağlan";
 "Disconnected" = "Bağlantı kesildi";
 "Disconnecting" = "Bağlantı kesiliyor";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Profilde yer almadığında remote-cert-tls server ekleme. Yalnızca sertifikasında Key Usage uzantısı olmayan eski sunucular içindir.";
 "Don't change DNS" = "DNS’i değiştirme";
 "Duplicate" = "Çoğalt";
 "Edit" = "Düzen";
@@ -227,6 +228,7 @@
 "Show the status window" = "Durum penceresini göster";
 "Sign in to This Network…" = "Bu ağda oturum aç…";
 "Signing in needs a client certificate or a password." = "Oturum açmak için istemci sertifikası veya şifre gerekir.";
+"Skip automatic server certificate check" = "Otomatik sunucu sertifikası denetimini atla";
 "Some settings are set by your administrator." = "Bazı ayarlar yöneticiniz tarafından belirlenmiştir.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Alan adına göre bölünmüş DNS: yalnızca sunucunun alan adları onun DNS'ine gider";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Sistem açılışta başlatır: bağlantı ayarlarını bir yönetici %@ içinde belirler.";

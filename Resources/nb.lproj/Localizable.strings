@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Koble fra når Macen går i dvale, koble til igjen ved vekking";
 "Disconnected" = "Koblet fra";
 "Disconnecting" = "Kobler fra";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Ikke legg til remote-cert-tls server når profilen utelater det. Bare for eldre tjenere der sertifikatet mangler en Key Usage-utvidelse.";
 "Don't change DNS" = "Ikke endre DNS";
 "Duplicate" = "Dupliser";
 "Edit" = "Rediger";
@@ -227,6 +228,7 @@
 "Show the status window" = "Vis statusvinduet";
 "Sign in to This Network…" = "Logg på dette nettverket…";
 "Signing in needs a client certificate or a password." = "Pålogging krever et klientsertifikat eller et passord.";
+"Skip automatic server certificate check" = "Hopp over automatisk kontroll av tjenersertifikat";
 "Some settings are set by your administrator." = "Noen innstillinger er angitt av administratoren.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Delt DNS etter domene: bare serverens domener går til dens DNS";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Startes av systemet ved oppstart: tilkoblingsinnstillingene angis av en administrator i %@.";

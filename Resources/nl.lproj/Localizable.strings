@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Verbreken wanneer de Mac sluimert, opnieuw verbinden bij activeren";
 "Disconnected" = "Niet verbonden";
 "Disconnecting" = "Verbinding verbreken";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Voeg remote-cert-tls server niet toe wanneer het profiel dit weglaat. Alleen voor verouderde servers waarvan het certificaat geen Key Usage-extensie heeft.";
 "Don't change DNS" = "DNS niet wijzigen";
 "Duplicate" = "Dupliceer";
 "Edit" = "Wijzig";
@@ -227,6 +228,7 @@
 "Show the status window" = "Toon het statusvenster";
 "Sign in to This Network…" = "Inloggen op dit netwerk…";
 "Signing in needs a client certificate or a password." = "Voor inloggen is een clientcertificaat of een wachtwoord nodig.";
+"Skip automatic server certificate check" = "Automatische controle van servercertificaat overslaan";
 "Some settings are set by your administrator." = "Sommige instellingen zijn ingesteld door je beheerder.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "DNS splitsen per domein: alleen de domeinen van de server gaan naar zijn DNS";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Wordt bij het opstarten door het systeem gestart: de verbindingsinstellingen stelt een beheerder in via %@.";

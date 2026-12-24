@@ -130,6 +130,18 @@ func registerProfileOptionsTests() {
         let old = try JSONDecoder().decode(ProfileOptions.self, from: Data(#"{"autoConnect": true}"#.utf8))
         expectEqual(old.serverDNSDomains, [])
     }
+    test("POPT-10", "skipServerCertCheck defaults to false, round-trips, and applies from persistent settings") {
+        expect(!ProfileOptions().skipServerCertCheck, "off by default")
+        var o = ProfileOptions()
+        o.skipServerCertCheck = true
+        let back = try JSONDecoder().decode(ProfileOptions.self, from: try JSONEncoder().encode(o))
+        expect(back.skipServerCertCheck)
+        let old = try JSONDecoder().decode(ProfileOptions.self, from: Data(#"{"autoConnect": true}"#.utf8))
+        expect(!old.skipServerCertCheck, "older saved options default to false")
+        let ps = try PersistentSettings.parse(Data(#"{"skip_server_cert_check": true}"#.utf8))
+        expect(ps.skipServerCertCheck)
+        expect(ProfileOptions().applying(ps).skipServerCertCheck)
+    }
     test("POPT-05", "delete a user profile") {
         let fs = MemFS()
         fs.add("\(userDir)/work/work.ovpn", "client\nremote w 1194\n")

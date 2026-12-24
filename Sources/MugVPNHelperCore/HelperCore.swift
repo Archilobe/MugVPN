@@ -780,6 +780,7 @@ public final class HelperCore {
         }
         var bundle = ProfileBundle(name: name, config: text, files: files)
         bundle.splitDNS = settings.splitDNS
+        bundle.skipServerCertCheck = settings.skipServerCertCheck
         // Not a client group: openvpn checks only the client's primary group,
         // and administrators' is staff. A password only the helper hands out instead.
         let id = try launch(bundle, owner: 0, management: [], persistent: true).id
@@ -941,7 +942,7 @@ public final class HelperCore {
                                                 // In its sandbox it may write only there (openvpn checks its tmp-dir at start).
                                                 + (user == nil ? [] : ["--tmp-dir", dir + "/sock"])
                                                 // A profile that would take any certificate of its CA as the server.
-                                                + (checked.needsServerCheck ? ["--remote-cert-tls", "server"] : []),
+                                                + (checked.needsServerCheck && !bundle.skipServerCertCheck ? ["--remote-cert-tls", "server"] : []),
                                             cwd: dir, logPath: dir + "/openvpn.log", user: user) { [weak self] kind in
                 self?.finished(id: id, kind: kind)
             }

@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Αποσύνδεση όταν το Mac μεταβαίνει σε ύπνο, επανασύνδεση κατά την αφύπνιση";
 "Disconnected" = "Αποσυνδεδεμένο";
 "Disconnecting" = "Αποσύνδεση σε εξέλιξη";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Να μην προστίθεται το remote-cert-tls server όταν το παραλείπει το προφίλ. Μόνο για παλαιούς διακομιστές των οποίων το πιστοποιητικό δεν έχει επέκταση Key Usage.";
 "Don't change DNS" = "Να μην αλλάζει το DNS";
 "Duplicate" = "Αναπαραγωγή";
 "Edit" = "Επεξεργασία";
@@ -227,6 +228,7 @@
 "Show the status window" = "Εμφάνιση του παραθύρου κατάστασης";
 "Sign in to This Network…" = "Σύνδεση σε αυτό το δίκτυο…";
 "Signing in needs a client certificate or a password." = "Για τη σύνδεση απαιτείται πιστοποιητικό πελάτη ή σύνθημα.";
+"Skip automatic server certificate check" = "Παράλειψη αυτόματου ελέγχου πιστοποιητικού διακομιστή";
 "Some settings are set by your administrator." = "Ορισμένες ρυθμίσεις ορίζονται από τον διαχειριστή σας.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Διαχωρισμένο DNS ανά τομέα: μόνο οι τομείς του διακομιστή πηγαίνουν στο DNS του";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Ξεκινά από το σύστημα κατά την εκκίνηση: τις ρυθμίσεις σύνδεσης ορίζει ένας διαχειριστής στο %@.";

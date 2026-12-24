@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "Отключаться, когда Mac засыпает, и подключаться снова при пробуждении";
 "Disconnected" = "Отключено";
 "Disconnecting" = "Отключение";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "Не добавлять remote-cert-tls server, если его нет в профиле. Только для устаревших серверов, у сертификата которых нет расширения Key Usage.";
 "Don't change DNS" = "Не менять DNS";
 "Duplicate" = "Дублировать";
 "Edit" = "Правка";
@@ -227,6 +228,7 @@
 "Show the status window" = "Показывать окно состояния";
 "Sign in to This Network…" = "Войти в эту сеть…";
 "Signing in needs a client certificate or a password." = "Для входа нужен сертификат клиента или пароль.";
+"Skip automatic server certificate check" = "Пропускать автоматическую проверку сертификата сервера";
 "Some settings are set by your administrator." = "Некоторые параметры заданы администратором.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "Раздельный DNS по доменам: на DNS сервера идут только его домены";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "Запускается системой при загрузке: параметры подключения задаёт администратор в %@.";

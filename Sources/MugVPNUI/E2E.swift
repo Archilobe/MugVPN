@@ -55,6 +55,7 @@ final class E2EBackend: HelperClient, ManagementTransport, HelperSetup {
         warnedBeforeStart[bundle.name] = services?.notes.contains { $0["title"] == bundle.name && ($0["text"] ?? "").contains("certificate") } ?? false
         let p = bundle.protection
         bundles[bundle.name] = ["split_dns": bundle.splitDNS, "dns_domains": bundle.dnsDomains,
+                                "skip_server_cert_check": bundle.skipServerCertCheck,
                                 "protection": ["killSwitch": p.killSwitch, "blockIPv6": p.blockIPv6,
                                                "dnsOnlyTunnel": p.dnsOnlyTunnel, "allowLAN": p.allowLAN]]
         reply(.success(("F-\(bundle.name)", "fake:\(bundle.name)")))

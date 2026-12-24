@@ -155,10 +155,11 @@ case "status":
 case "connect":
     // --no-wait: start the tunnel and return without driving it (tests).
     let noWait = args.contains("--no-wait")
-    let rest = args.dropFirst().filter { $0 != "--no-wait" && $0 != "--split-dns" }
-    guard let profile = rest.first else { fail("usage: connect [--no-wait] [--split-dns] <profile.ovpn>") }
+    let rest = args.dropFirst().filter { $0 != "--no-wait" && $0 != "--split-dns" && $0 != "--skip-server-cert-check" }
+    guard let profile = rest.first else { fail("usage: connect [--no-wait] [--split-dns] [--skip-server-cert-check] <profile.ovpn>") }
     var bundle = loadBundle(profile)
     bundle.splitDNS = args.contains("--split-dns")
+    bundle.skipServerCertCheck = args.contains("--skip-server-cert-check")
     let data = try! JSONEncoder().encode(bundle)
     let (id, sock, err): (String?, String?, String?) = wait { done in
         helper().start(bundle: data) { done(($0, $1, $2)) }

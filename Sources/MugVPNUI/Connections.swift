@@ -101,6 +101,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
     private let killSwitch = Form.checkbox("kill_switch", L("If it drops unexpectedly, block my TCP and UDP traffic until I reconnect"))
     private let blockIPv6 = Form.checkbox("block_ipv6", L("Block IPv6 outside the VPN"))
     private let dnsOnly = Form.checkbox("dns_only", L("Send DNS only through the VPN"))
+    private let skipServerCertCheck = Form.checkbox("skip_server_cert_check", L("Skip automatic server certificate check"))
     private let dnsMode = Form.popup("dns_mode", [("server", L("From the VPN server")), ("own", L("These DNS servers")),
                                                   ("none", L("Don't change DNS"))], selected: "server")
     private let dnsServers = Form.field("dns_servers", placeholder: "10.0.0.53, 10.0.0.54")
@@ -193,7 +194,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
         name.delegate = self
         proxyHost.delegate = self
         proxyPort.delegate = self
-        for c in [allTraffic, askPassword, autoConnect, splitDNS, killSwitch, blockIPv6, dnsOnly] {
+        for c in [allTraffic, askPassword, autoConnect, splitDNS, killSwitch, blockIPv6, dnsOnly, skipServerCertCheck] {
             c.target = self
             c.action = #selector(changed)
         }
@@ -212,6 +213,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
         dnsOnly.toolTip = can.directDNSBlocking
             ? L("Every name lookup goes through the VPN while it takes all traffic.")
             : L("The Mac's own name lookups go through the VPN while it takes all traffic. An app that asks the local network's DNS server directly is not stopped.")
+        skipServerCertCheck.toolTip = L("Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.")
         for p in [silent, sleep, proxy, dnsMode] {
             p.target = self
             p.action = #selector(changed)
@@ -262,6 +264,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
             ? [Form.row(L("Protection:"), killSwitch), Form.row(L("When all traffic goes through it:"), blockIPv6)]
             : [Form.row(L("When all traffic goes through it:"), killSwitch), Form.row("", blockIPv6)]) + [
             Form.row("", dnsOnly),
+            Form.row(L("Certificate:"), skipServerCertCheck),
             Form.row(L("While connecting:"), silent),
             Form.row(L("When the Mac sleeps:"), sleep),
             Form.row(L("Proxy:"), proxy),
@@ -544,6 +547,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
         killSwitch.state = o.killSwitch ? .on : .off
         blockIPv6.state = o.blockIPv6 ? .on : .off
         dnsOnly.state = o.dnsOnlyTunnel ? .on : .off
+        skipServerCertCheck.state = o.skipServerCertCheck ? .on : .off
         select(silent, o.silent.map { $0 ? "on" : "off" } ?? "global")
         select(sleep, o.disconnectOnSleep.map { $0 ? "disconnect" : "stay" } ?? "global")
         switch o.proxy {
@@ -602,6 +606,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
         o.killSwitch = killSwitch.state == .on
         o.blockIPv6 = blockIPv6.state == .on
         o.dnsOnlyTunnel = dnsOnly.state == .on
+        o.skipServerCertCheck = skipServerCertCheck.state == .on
         o.serverDNSDomains = popup(dnsMode) == "server" ? ConnectionDraft.parseList(dnsDomains.stringValue) : []
         switch popup(silent) { case "on": o.silent = true; case "off": o.silent = false; default: o.silent = nil }
         switch popup(sleep) {
@@ -650,7 +655,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
         }
         otherNote.isHidden = !baseDraft.otherCredentials
         let persistent = selected?.profile?.source == .persistent
-        for v in [autoConnect, silent, sleep, proxy, killSwitch, blockIPv6, dnsOnly] as [NSControl] { v.isEnabled = has }
+        for v in [autoConnect, silent, sleep, proxy, killSwitch, blockIPv6, dnsOnly, skipServerCertCheck] as [NSControl] { v.isEnabled = has }
         // Required by an administrator: shown on, not to be turned off.
         let g = app.settingsStore.settings
         if g.requireKillSwitch, !persistent { killSwitch.state = .on; killSwitch.isEnabled = false }
@@ -659,7 +664,7 @@ final class ConnectionsWindow: NSObject, NSTableViewDataSource, NSTableViewDeleg
             dnsOnly.state = .on; dnsOnly.isEnabled = false
         }
         // Persistent: the helper starts it at boot with the settings beside it.
-        if persistent { for v in [sleep, proxy, killSwitch, blockIPv6, dnsOnly] as [NSControl] { v.isEnabled = false } }
+        if persistent { for v in [sleep, proxy, killSwitch, blockIPv6, dnsOnly, skipServerCertCheck] as [NSControl] { v.isEnabled = false } }
         dnsMode.isEnabled = canEdit
         let ownDNS = popup(dnsMode) == "own"
         dnsServers.isEnabled = canEdit && ownDNS

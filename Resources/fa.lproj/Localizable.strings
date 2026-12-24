@@ -96,6 +96,7 @@
 "Disconnect when the Mac sleeps, connect again on wake" = "قطع اتصال هنگام خواب Mac و اتصال دوباره پس از بیداری";
 "Disconnected" = "قطع‌شده";
 "Disconnecting" = "در حال قطع اتصال";
+"Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension." = "وقتی نمایه آن را ندارد، remote-cert-tls server اضافه نشود. فقط برای سرورهای قدیمی که گواهی آن‌ها افزونه Key Usage ندارد.";
 "Don't change DNS" = "DNS را تغییر نده";
 "Duplicate" = "تکثیر";
 "Edit" = "ویرایش";
@@ -227,6 +228,7 @@
 "Show the status window" = "نمایش پنجرهٔ وضعیت";
 "Sign in to This Network…" = "ورود به این شبکه…";
 "Signing in needs a client certificate or a password." = "برای ورود، گواهی کلاینت یا رمز عبور لازم است.";
+"Skip automatic server certificate check" = "رد کردن بررسی خودکار گواهی سرور";
 "Some settings are set by your administrator." = "برخی تنظیمات توسط مدیر سیستم تعیین شده‌اند.";
 "Split DNS by Domain: only the server's domains go to its DNS" = "DNS تفکیکی بر اساس دامنه: فقط دامنه‌های سرور به DNS آن فرستاده می‌شوند";
 "Started by the system at boot: its connection settings are set by an administrator in %@." = "سیستم آن را هنگام راه‌اندازی اجرا می‌کند: تنظیمات اتصال آن را مدیر در %@ تعیین می‌کند.";

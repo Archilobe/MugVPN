@@ -844,6 +844,14 @@ func registerSplitDNSTests() {
         expectEqual(h.helper.starts.map(\.protection), [ProtectionOptions(killSwitch: true, blockIPv6: true, dnsOnlyTunnel: true, allowLAN: true),
                                                        ProtectionOptions()])
     }
+    test("MAN-48", "skipServerCertCheck flag goes into the bundle without altering the profile text") {
+        let h = ManagerHarness()
+        h.m.skipServerCertCheck = { $0.id == "/cfg/a.ovpn" }
+        h.m.connect(h.a)
+        h.m.connect(h.b)
+        expectEqual(h.helper.starts.map(\.skipServerCertCheck), [true, false])
+        expectEqual(h.helper.starts[0].config, "client\ndev tun\n", "the profile text is not changed")
+    }
 }
 
 func registerPersistentAppTests() {
