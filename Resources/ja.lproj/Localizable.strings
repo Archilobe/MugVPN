@@ -24,6 +24,10 @@
 "Add at least one server." = "サーバーを少なくとも1つ追加してください。";
 "Address:" = "アドレス:";
 "Advanced" = "詳細設定";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "旧式の BF-CBC 暗号を使用するプロファイルのインポートと接続を許可します（古いサーバー向け）。";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "script-security 2 または 3 を含むプロファイルのインポートと接続を許可します。MugVPN は引き続き OpenVPN をサンドボックス内で実行し、OpenVPN スクリプトは実行しません。";
+"Allow legacy BF-CBC cipher" = "旧式の BF-CBC 暗号を許可";
+"Allow script-security in profiles" = "プロファイル内の script-security を許可";
 "Append to the log instead of replacing it" = "ログを置き換えずに追記する";
 "As in Settings" = "設定に従う";
 "Ask for a username and password" = "ユーザー名とパスワードを要求";

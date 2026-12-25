@@ -825,6 +825,50 @@ func registerHelperTests() {
         _ = try h.startPersistent(name: "legacy", uid: 0)
         expect(!sys.launched[2].args.contains("--remote-cert-tls"), "persistent setting skips automatic check")
     }
+    test("HLP-40", "allowBFCBC loads legacy provider and configures data-ciphers/fallback only when profile uses BF-CBC") {
+        let sys = FakeSystem()
+        let h = makeHelper(sys)
+        let bfCfg = "client\ndev tun\nremote a 1194\ncipher BF-CBC\n"
+        expectThrows("refused by default") { _ = try h.start(bundle: bundle(config: bfCfg), uid: 501) }
+        var b = ProfileBundle(name: "legacy", config: bfCfg, files: [:])
+        b.allowBFCBC = true
+        _ = try h.start(bundle: try JSONEncoder().encode(b), uid: 501)
+        let a0 = sys.launched[0].args
+        expectEqual(a0.firstIndex(of: "--providers").map { Array(a0[($0 + 1)...($0 + 2)]) }, ["legacy", "default"])
+        expectEqual(a0.firstIndex(of: "--data-ciphers").map { a0[$0 + 1] }, "DEFAULT:BF-CBC")
+        expectEqual(a0.firstIndex(of: "--data-ciphers-fallback").map { a0[$0 + 1] }, "BF-CBC")
+        // Profile with explicit data-ciphers and fallback keeps its own and only gets --providers.
+        var explicit = ProfileBundle(name: "explicit",
+                                     config: "client\ndev tun\nremote a 1194\ndata-ciphers AES-256-GCM:BF-CBC\ndata-ciphers-fallback BF-CBC\n",
+                                     files: [:])
+        explicit.allowBFCBC = true
+        _ = try h.start(bundle: try JSONEncoder().encode(explicit), uid: 501)
+        let a1 = sys.launched[1].args
+        expect(a1.contains("--providers"))
+        expect(!a1.contains("--data-ciphers") && !a1.contains("--data-ciphers-fallback"))
+        // Modern profile with allowBFCBC enabled gets no legacy provider.
+        var modern = ProfileBundle(name: "modern", config: "client\ndev tun\nremote a 1194\ncipher AES-256-GCM\n", files: [:])
+        modern.allowBFCBC = true
+        _ = try h.start(bundle: try JSONEncoder().encode(modern), uid: 501)
+        expect(!sys.launched[2].args.contains("--providers"))
+    }
+    test("HLP-41", "allowScriptSecurity accepts script-security 2/3 while helper still enforces --script-security 1") {
+        let sys = FakeSystem()
+        let h = makeHelper(sys)
+        let ssCfg = "client\ndev tun\nremote a 1194\nscript-security 2\n"
+        expectThrows("refused by default") { _ = try h.start(bundle: bundle(config: ssCfg), uid: 501) }
+        var b = ProfileBundle(name: "ss", config: ssCfg, files: [:])
+        b.allowScriptSecurity = true
+        _ = try h.start(bundle: try JSONEncoder().encode(b), uid: 501)
+        let a0 = sys.launched[0].args
+        expectEqual(a0.firstIndex(of: "--script-security").map { a0[$0 + 1] }, "1", "helper still clamps to 1 on CLI")
+        // Persistent profile with allow_bf_cbc and allow_script_security in <name>.json.
+        try sys.makeDirectory("/L/auto", mode: 0o755)
+        try sys.writeFile("/L/auto/old.ovpn", Data("client\ndev tun\nremote a 1194\ncipher BF-CBC\nscript-security 2\n".utf8), mode: 0o600)
+        try sys.writeFile("/L/auto/old.json", Data(#"{"allow_bf_cbc": true, "allow_script_security": true}"#.utf8), mode: 0o644)
+        _ = try h.startPersistent(name: "old", uid: 0)
+        expect(sys.launched[1].args.contains("--providers"))
+    }
     test("HLP-32", "kept logs of one user are bounded") {
         let sys = FakeSystem()
         let h = makeHelper(sys)

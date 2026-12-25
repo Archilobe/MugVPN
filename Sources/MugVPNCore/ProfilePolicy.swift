@@ -17,6 +17,18 @@ public enum ProfilePolicy {
         public var description: String { "line \(line): \(directive): \(reason)" }
     }
 
+    public struct Options: Equatable, Sendable {
+        /// Allow the legacy BF-CBC cipher (SWEET32) for older servers.
+        public var allowBFCBC: Bool
+        /// Allow `script-security` levels above 1 (up to 3) in profiles; the helper still overrides it to 1 and sandboxes openvpn.
+        public var allowScriptSecurity: Bool
+
+        public init(allowBFCBC: Bool = false, allowScriptSecurity: Bool = false) {
+            self.allowBFCBC = allowBFCBC
+            self.allowScriptSecurity = allowScriptSecurity
+        }
+    }
+
     public struct Result: Sendable {
         /// The cleaned config to hand to openvpn.
         public var directives: [ConfigDirective]
@@ -29,6 +41,12 @@ public enum ProfilePolicy {
         /// Certificates are checked (a CA is named) but nothing says the other end must be a
         /// server: any certificate of that CA, a client's too, could pose as the server.
         public var needsServerCheck = false
+        /// The profile names the legacy BF-CBC cipher (needs OpenSSL's legacy provider).
+        public var usesBFCBC = false
+        /// The profile sets `cipher BF-CBC` without `data-ciphers` / `ncp-ciphers`.
+        public var needsBFCBCDataCiphers = false
+        /// The profile sets `cipher BF-CBC` without `data-ciphers-fallback`.
+        public var needsBFCBCFallback = false
     }
 
     /// Does this option make openvpn check that the other end is the server (not merely a
@@ -56,6 +74,11 @@ public enum ProfilePolicy {
         let n = (name.hasPrefix("?") ? String(name.dropFirst()) : name).uppercased()
         let prefixes = ["BF-", "DES-", "DESX", "DES3", "CAST", "RC2", "RC4", "RC5", "SEED", "IDEA", "MD4", "MD5"]
         return n == "DES" || n == "BF" || prefixes.contains { n.hasPrefix($0) } || n.contains("MD5") || n.contains("MD4")
+    }
+
+    static func isBFCBC(_ name: String) -> Bool {
+        let n = (name.hasPrefix("?") ? String(name.dropFirst()) : name).uppercased()
+        return n == "BF-CBC"
     }
 
     struct FileUse { var key: String; var kind: String }
@@ -141,12 +164,15 @@ public enum ProfilePolicy {
 
     /// Validate `directives` from a user's profile. `bundleFiles` are the file
     /// names the app sent along with the config.
-    public static func check(_ directives: [ConfigDirective], bundleFiles: Set<String>) throws -> Result {
+    public static func check(_ directives: [ConfigDirective], bundleFiles: Set<String>,
+                             options: Options = Options()) throws -> Result {
         var out: [ConfigDirective] = []
         var files: [String] = []
         var dropped: [String] = []
         var uses: [FileUse] = []
-        try check(directives, bundleFiles: bundleFiles, out: &out, files: &uses, dropped: &dropped, nested: false)
+        var usesBFCBC = false
+        try check(directives, bundleFiles: bundleFiles, options: options, out: &out, files: &uses,
+                  dropped: &dropped, nested: false, usesBFCBC: &usesBFCBC)
         files = uses.map(\.key).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
         var kinds: [String: [String]] = [:]
         for u in uses where !(kinds[u.key] ?? []).contains(u.kind) { kinds[u.key, default: []].append(u.kind) }
@@ -156,14 +182,18 @@ public enum ProfilePolicy {
         let lastTLS = out.last { $0.name == "remote-cert-tls" }
         let checks = out.filter { $0.name != "remote-cert-tls" } + (lastTLS.map { [$0] } ?? [])
         r.needsServerCheck = (names.contains("ca") || names.contains("pkcs12")) && !checks.contains(where: ProfilePolicy.checksServer)
+        r.usesBFCBC = usesBFCBC
+        let cipherBFCBC = out.last { $0.name == "cipher" }?.args.first.map(ProfilePolicy.isBFCBC) == true
+        r.needsBFCBCDataCiphers = cipherBFCBC && !names.contains("data-ciphers") && !names.contains("ncp-ciphers")
+        r.needsBFCBCFallback = cipherBFCBC && !names.contains("data-ciphers-fallback")
         r.fileKinds = kinds
         return r
 
     }
 
     private static func check(_ directives: [ConfigDirective], bundleFiles: Set<String>,
-                              out: inout [ConfigDirective], files: inout [FileUse],
-                              dropped: inout [String], nested: Bool) throws {
+                              options: Options, out: inout [ConfigDirective], files: inout [FileUse],
+                              dropped: inout [String], nested: Bool, usesBFCBC: inout Bool) throws {
         for var d in directives {
             func refuse(_ reason: String) -> Violation {
                 Violation(line: d.line, directive: d.name, reason: reason)
@@ -185,8 +215,8 @@ public enum ProfilePolicy {
                 guard d.args.count >= 2 else { throw refuse("setenv opt without an option") }
                 let inner = ConfigDirective(name: d.args[1], args: Array(d.args.dropFirst(2)), line: d.line)
                 if isKnown(inner.name) {
-                    try check([inner], bundleFiles: bundleFiles, out: &out, files: &files,
-                              dropped: &dropped, nested: nested)
+                    try check([inner], bundleFiles: bundleFiles, options: options, out: &out, files: &files,
+                              dropped: &dropped, nested: nested, usesBFCBC: &usesBFCBC)
                 } else {
                     dropped.append("setenv opt " + inner.name)
                 }
@@ -201,8 +231,8 @@ public enum ProfilePolicy {
                     do { parsed = try ConfigParser.parse(inline) } catch let e as ConfigParseError {
                         throw refuse("in connection block: \(e.message)")
                     }
-                    try check(parsed, bundleFiles: bundleFiles, out: &inner, files: &files,
-                              dropped: &dropped, nested: true)
+                    try check(parsed, bundleFiles: bundleFiles, options: options, out: &inner, files: &files,
+                              dropped: &dropped, nested: true, usesBFCBC: &usesBFCBC)
                     do { d.inline = try ConfigParser.serializeForOpenVPN(inner) } catch let e as ConfigParseError {
                         throw refuse("in connection block: \(e.message)")
                     }
@@ -221,8 +251,11 @@ public enum ProfilePolicy {
                     throw refuse("only tun devices are supported on macOS")
                 }
             case "script-security":
-                guard d.args.count >= 1, let level = Int(d.args[0]), level <= 1 else {
-                    throw refuse("script-security above 1 lets the profile run programs")
+                let maxLevel = options.allowScriptSecurity ? 3 : 1
+                guard d.args.count == 1, let level = Int(d.args[0]), (0...maxLevel).contains(level) else {
+                    throw refuse(options.allowScriptSecurity
+                                 ? "script-security must be 0 to 3"
+                                 : "script-security above 1 lets the profile run programs")
                 }
             case "lport", "port":
                 // Port 0 lets the system choose; below 1024 a root openvpn would take a privileged port.
@@ -255,8 +288,12 @@ public enum ProfilePolicy {
                 guard !algorithms.map({ $0.lowercased() }).contains("none") else {
                     throw refuse("a tunnel without encryption or authentication")
                 }
-                if let weak = algorithms.first(where: ProfilePolicy.isWeakAlgorithm) {
+                let allowBFCBC = options.allowBFCBC && d.name != "auth"
+                if let weak = algorithms.first(where: { ProfilePolicy.isWeakAlgorithm($0) && !(allowBFCBC && ProfilePolicy.isBFCBC($0)) }) {
                     throw refuse("\(weak) is too weak")
+                }
+                if d.name != "auth", algorithms.contains(where: ProfilePolicy.isBFCBC) {
+                    usesBFCBC = true
                 }
             case "tls-version-min":
                 guard let v = d.args.first, v == "1.2" || v == "1.3" else { throw refuse("TLS below 1.2") }

@@ -75,6 +75,18 @@
   "key": "Advanced"
  },
  {
+  "key": "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)."
+ },
+ {
+  "key": "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts."
+ },
+ {
+  "key": "Allow legacy BF-CBC cipher"
+ },
+ {
+  "key": "Allow script-security in profiles"
+ },
+ {
   "key": "Append to the log instead of replacing it"
  },
  {

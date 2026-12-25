@@ -67,8 +67,10 @@ build_arch() {
 
     echo "==> [$arch] OpenSSL $OPENSSL_VER"
     tar -xzf "$SRC/openssl-$OPENSSL_VER.tar.gz" -C "$dir"
+    # Build the legacy provider statically into libcrypto (no-module + no-dso): never loaded
+    # by default, only when the helper passes `--providers legacy default` for opted-in BF-CBC profiles.
     (cd "$dir/openssl-$OPENSSL_VER" &&
-        ./Configure "darwin64-$arch-cc" no-shared no-tests no-docs no-apps no-legacy no-engine no-dso \
+        ./Configure "darwin64-$arch-cc" no-shared no-tests no-docs no-apps no-module no-engine no-dso \
             --prefix="$SSL_ROOT" --openssldir="$SSL_ROOT/ssl" --libdir=lib -mmacosx-version-min=$MIN_MACOS >/dev/null &&
         make -j"$JOBS" >/dev/null && make install_sw DESTDIR="$dir/ssl-dest" >/dev/null)
     mkdir -p "$prefix/include" "$prefix/lib"

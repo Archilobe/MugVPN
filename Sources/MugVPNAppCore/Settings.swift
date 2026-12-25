@@ -1,4 +1,5 @@
 import Foundation
+import MugVPNCore
 
 /// Where settings live: UserDefaults for the user's choices, managed
 /// preferences (MDM, /Library/Managed Preferences) for forced ones.
@@ -39,8 +40,16 @@ public struct Settings: Equatable, Sendable {
     public var requireKillSwitch = false
     /// Administrators: every connection blocks IPv6 and DNS outside the VPN while it carries all traffic.
     public var requireLeakProtection = false
+    /// Allow importing and connecting profiles that use the legacy BF-CBC cipher.
+    public var allowBFCBC = false
+    /// Allow importing and connecting profiles with `script-security` 2 or 3 (helper still enforces 1).
+    public var allowScriptSecurity = false
 
     public init() {}
+
+    public var policyOptions: ProfilePolicy.Options {
+        ProfilePolicy.Options(allowBFCBC: allowBFCBC, allowScriptSecurity: allowScriptSecurity)
+    }
 
     public var connectionSettings: ConnectionSettings {
         ConnectionSettings(proxy: proxy, savePasswordsAllowed: !disableSavePasswords,
@@ -67,6 +76,8 @@ public enum SettingKey: String, CaseIterable, Sendable {
     case allowLANWhenBlocked = "allow_lan_when_blocked"
     case requireKillSwitch = "require_kill_switch"
     case requireLeakProtection = "require_leak_protection"
+    case allowBFCBC = "allow_bf_cbc"
+    case allowScriptSecurity = "allow_script_security"
 }
 
 public struct SettingsError: Error, CustomStringConvertible {
@@ -148,6 +159,8 @@ public final class SettingsStore {
         case .allowLANWhenBlocked: return a.allowLANWhenBlocked != b.allowLANWhenBlocked
         case .requireKillSwitch: return a.requireKillSwitch != b.requireKillSwitch
         case .requireLeakProtection: return a.requireLeakProtection != b.requireLeakProtection
+        case .allowBFCBC: return a.allowBFCBC != b.allowBFCBC
+        case .allowScriptSecurity: return a.allowScriptSecurity != b.allowScriptSecurity
         }
     }
 
@@ -193,6 +206,8 @@ public final class SettingsStore {
         take(\.allowLANWhenBlocked, bool(.allowLANWhenBlocked))
         take(\.requireKillSwitch, bool(.requireKillSwitch))
         take(\.requireLeakProtection, bool(.requireLeakProtection))
+        take(\.allowBFCBC, bool(.allowBFCBC))
+        take(\.allowScriptSecurity, bool(.allowScriptSecurity))
         switch str("proxy_source") {
         case "none": take(\.proxy, ProxySetting.none)
         case "manual":
@@ -222,6 +237,8 @@ public final class SettingsStore {
             case .allowLANWhenBlocked: b.set(k.rawValue, s.allowLANWhenBlocked)
             case .requireKillSwitch: b.set(k.rawValue, s.requireKillSwitch)
             case .requireLeakProtection: b.set(k.rawValue, s.requireLeakProtection)
+            case .allowBFCBC: b.set(k.rawValue, s.allowBFCBC)
+            case .allowScriptSecurity: b.set(k.rawValue, s.allowScriptSecurity)
             case .proxy:
                 switch s.proxy {
                 case .system: b.set("proxy_source", "system")

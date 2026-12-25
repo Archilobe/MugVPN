@@ -93,9 +93,14 @@ public struct PersistentSettings: Equatable, Sendable {
     public var protection = ProtectionOptions()
     /// Do not append `--remote-cert-tls server` when the profile omits a server role check (legacy servers).
     public var skipServerCertCheck = false
+    /// Allow the legacy BF-CBC cipher (SWEET32) in the profile.
+    public var allowBFCBC = false
+    /// Allow `script-security` levels above 1 (up to 3) in the profile (helper still enforces `--script-security 1`).
+    public var allowScriptSecurity = false
     public init() {}
 
-    public static let keys = ["split_dns", "kill_switch", "block_ipv6", "dns_only_tunnel", "allow_lan", "skip_server_cert_check"]
+    public static let keys = ["split_dns", "kill_switch", "block_ipv6", "dns_only_tunnel", "allow_lan",
+                              "skip_server_cert_check", "allow_bf_cbc", "allow_script_security"]
 
     /// Strict: an unknown key or a value that is not true/false is an error (a typo must not
     /// leave a tunnel without the kill switch its administrator meant).
@@ -116,6 +121,8 @@ public struct PersistentSettings: Equatable, Sendable {
             case "block_ipv6": s.protection.blockIPv6 = b
             case "dns_only_tunnel": s.protection.dnsOnlyTunnel = b
             case "skip_server_cert_check": s.skipServerCertCheck = b
+            case "allow_bf_cbc": s.allowBFCBC = b
+            case "allow_script_security": s.allowScriptSecurity = b
             default: s.protection.allowLAN = b
             }
         }
@@ -163,6 +170,10 @@ public struct ProfileBundle: Codable, Sendable {
     public var appendLog = false
     /// Do not append `--remote-cert-tls server` when the profile omits a server role check (legacy servers).
     public var skipServerCertCheck = false
+    /// Allow the legacy BF-CBC cipher (SWEET32) in the profile.
+    public var allowBFCBC = false
+    /// Allow `script-security` levels above 1 (up to 3) in the profile (helper still enforces `--script-security 1`).
+    public var allowScriptSecurity = false
     /// The most domains for the server's DNS a profile may list.
     public static let maxDNSDomains = 32
 
@@ -184,6 +195,8 @@ public struct ProfileBundle: Codable, Sendable {
         profileID = try c.decodeIfPresent(String.self, forKey: .profileID)
         appendLog = try c.decodeIfPresent(Bool.self, forKey: .appendLog) ?? false
         skipServerCertCheck = try c.decodeIfPresent(Bool.self, forKey: .skipServerCertCheck) ?? false
+        allowBFCBC = try c.decodeIfPresent(Bool.self, forKey: .allowBFCBC) ?? false
+        allowScriptSecurity = try c.decodeIfPresent(Bool.self, forKey: .allowScriptSecurity) ?? false
     }
 }
 

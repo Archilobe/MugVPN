@@ -24,6 +24,10 @@
 "Add at least one server." = "Legg til minst én server.";
 "Address:" = "Adresse:";
 "Advanced" = "Avansert";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "Tillat import og tilkobling av profiler som bruker det eldre BF-CBC-chifferet (for eldre servere).";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "Tillat import og tilkobling av profiler med script-security 2 eller 3. MugVPN kjører fortsatt OpenVPN i sandkasse og kjører ikke OpenVPN-skript.";
+"Allow legacy BF-CBC cipher" = "Tillat eldre BF-CBC-chiffer";
+"Allow script-security in profiles" = "Tillat script-security i profiler";
 "Append to the log instead of replacing it" = "Tilføy til loggen i stedet for å erstatte den";
 "As in Settings" = "Som i Innstillinger";
 "Ask for a username and password" = "Spør om brukernavn og passord";

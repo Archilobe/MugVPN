@@ -56,6 +56,8 @@ final class E2EBackend: HelperClient, ManagementTransport, HelperSetup {
         let p = bundle.protection
         bundles[bundle.name] = ["split_dns": bundle.splitDNS, "dns_domains": bundle.dnsDomains,
                                 "skip_server_cert_check": bundle.skipServerCertCheck,
+                                "allow_bf_cbc": bundle.allowBFCBC,
+                                "allow_script_security": bundle.allowScriptSecurity,
                                 "protection": ["killSwitch": p.killSwitch, "blockIPv6": p.blockIPv6,
                                                "dnsOnlyTunnel": p.dnsOnlyTunnel, "allowLAN": p.allowLAN]]
         reply(.success(("F-\(bundle.name)", "fake:\(bundle.name)")))

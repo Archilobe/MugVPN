@@ -13,7 +13,8 @@ def read_default(key):
 def test_ui13_settings_saved(app):
     app.click("Settings…")
     w = app.window("settings")
-    for cid in ("silent_connection", "show_balloon", "log_append", "menu_view", "proxy_source", "proxy_host",
+    for cid in ("silent_connection", "show_balloon", "log_append", "allow_bf_cbc", "allow_script_security",
+                "menu_view", "proxy_source", "proxy_host",
                 "proxy_port", "preconnect_timeout", "connect_timeout", "disconnect_timeout", "popup_mute",
                 "disable_popups", "persistent", "ok", "cancel"):
         app.control(w, cid)
@@ -371,3 +372,33 @@ def test_ui70_profiles_of_another_product_offered_once(home):
     with launched(home, env_extra=env, reset_defaults=False) as b:
         b.call("ping")
         assert not b.windows("confirm"), "not asked again"
+
+
+def test_ui90_legacy_bf_cbc_and_script_security_settings(app, tmp_path):
+    """Enabling BF-CBC and script-security in Settings lets legacy profiles import and connect."""
+    src = tmp_path / "legacy.ovpn"
+    src.write_text("client\ndev tun\nremote legacy.example.com 1194\ncipher BF-CBC\nscript-security 2\n")
+    app.call("answer_open_panel", path=str(src))
+    app.click("Import", "Import File…")
+    e = app.window("error")
+    app.press(e, "ok")
+    assert not any(i["title"] == "legacy" for i in app.menu())
+
+    app.click("Settings…")
+    w = app.window("settings")
+    assert app.control(w, "allow_bf_cbc")["value"] is False
+    assert app.control(w, "allow_script_security")["value"] is False
+    app.set(w, "allow_bf_cbc", True)
+    app.set(w, "allow_script_security", True)
+    app.press(w, "ok")
+    app.no_window("settings")
+    assert read_default("allow_bf_cbc") == "1"
+    assert read_default("allow_script_security") == "1"
+
+    app.call("answer_open_panel", path=str(src))
+    app.click("Import", "Import File…")
+    wait_for(lambda: any(i["title"] == "legacy" for i in app.menu()), 5, "legacy profile imported")
+    app.click("legacy", "Connect")
+    wait_for(lambda: "legacy" in app.call("fake_helper")["bundles"], 5, "helper start")
+    b = app.call("fake_helper")["bundles"]["legacy"]
+    assert b["allow_bf_cbc"] is True and b["allow_script_security"] is True, b

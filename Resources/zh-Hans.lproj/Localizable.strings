@@ -24,6 +24,10 @@
 "Add at least one server." = "请至少添加一个服务器。";
 "Address:" = "地址：";
 "Advanced" = "高级";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "允许导入和连接使用旧版 BF-CBC 加密算法的配置文件（适用于旧服务器）。";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "允许导入和连接包含 script-security 2 或 3 的配置文件。MugVPN 仍会在沙盒中运行 OpenVPN，且不会执行 OpenVPN 脚本。";
+"Allow legacy BF-CBC cipher" = "允许旧版 BF-CBC 加密算法";
+"Allow script-security in profiles" = "允许配置文件包含 script-security";
 "Append to the log instead of replacing it" = "追加到日志，而非覆盖";
 "As in Settings" = "与设置相同";
 "Ask for a username and password" = "询问用户名和密码";

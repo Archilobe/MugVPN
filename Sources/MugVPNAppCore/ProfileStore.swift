@@ -88,6 +88,8 @@ public final class ProfileStore {
     /// Persistent profiles (config-auto): listed, started by the helper.
     public let autoDir: String?
     public let ext: String
+    /// Policy exceptions from Settings (e.g. legacy BF-CBC, script-security).
+    public var policyOptions: () -> ProfilePolicy.Options = { ProfilePolicy.Options() }
     /// Above this many profiles the automatic menu nests by folder.
     public static let flatMenuLimit = 25
 
@@ -216,7 +218,7 @@ public final class ProfileStore {
         }
         let checked: ProfilePolicy.Result
         do {
-            checked = try ProfilePolicy.check(directives, bundleFiles: Set(plan.map(\.ref)))
+            checked = try ProfilePolicy.check(directives, bundleFiles: Set(plan.map(\.ref)), options: policyOptions())
         } catch {
             throw ProfileError("MugVPN cannot use this profile: \(error)")
         }
@@ -307,7 +309,7 @@ public final class ProfileStore {
         }
         let checked: ProfilePolicy.Result
         do {
-            checked = try ProfilePolicy.check(directives, bundleFiles: Set(files))
+            checked = try ProfilePolicy.check(directives, bundleFiles: Set(files), options: policyOptions())
         } catch {
             throw ProfileError("MugVPN cannot use this profile: \(error)")
         }

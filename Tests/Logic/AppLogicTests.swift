@@ -102,6 +102,22 @@ func registerAppLogicTests() {
         st.vpnDisclosureAccepted = true
         expect(SettingsStore(backend: b).vpnDisclosureAccepted, "remembered")
     }
+    test("SET-06", "allowBFCBC and allowScriptSecurity default off, persist, and respect managed preferences") {
+        let b = FakeSettingsBackend()
+        let st = SettingsStore(backend: b)
+        expect(!st.settings.allowBFCBC && !st.settings.allowScriptSecurity)
+        expectEqual(st.settings.policyOptions, ProfilePolicy.Options())
+        try st.update { $0.allowBFCBC = true; $0.allowScriptSecurity = true }
+        expectEqual(b.values["allow_bf_cbc"] as? Bool, true)
+        expectEqual(b.values["allow_script_security"] as? Bool, true)
+        let reloaded = SettingsStore(backend: b)
+        expect(reloaded.settings.allowBFCBC && reloaded.settings.allowScriptSecurity)
+        expectEqual(reloaded.settings.policyOptions, ProfilePolicy.Options(allowBFCBC: true, allowScriptSecurity: true))
+        b.forced["allow_bf_cbc"] = false
+        let locked = SettingsStore(backend: b)
+        expect(!locked.settings.allowBFCBC && locked.isLocked(.allowBFCBC))
+        expectThrows(matching: "administrator") { try locked.update { $0.allowBFCBC = true } }
+    }
     test("SET-04", "settings checked without saving: what update would refuse, refused, nothing changed") {
         let b = FakeSettingsBackend()
         let st = SettingsStore(backend: b)

@@ -379,6 +379,28 @@ func registerPolicyTests() {
             expect((try? checked("client\nremote a\n" + ok)) != nil, ok)
         }
     }
+    test("POL-59", "allowBFCBC permits BF-CBC in cipher directives while keeping other weak ciphers and auth refused") {
+        let opt = ProfilePolicy.Options(allowBFCBC: true)
+        let r1 = try ProfilePolicy.check(try ConfigParser.parse("client\nremote a\ncipher BF-CBC"), bundleFiles: [], options: opt)
+        expect(r1.usesBFCBC && r1.needsBFCBCDataCiphers && r1.needsBFCBCFallback)
+        let r2 = try ProfilePolicy.check(try ConfigParser.parse("client\nremote a\ncipher bf-cbc\ndata-ciphers AES-256-GCM:?BF-CBC\ndata-ciphers-fallback BF-CBC"), bundleFiles: [], options: opt)
+        expect(r2.usesBFCBC && !r2.needsBFCBCDataCiphers && !r2.needsBFCBCFallback)
+        let r3 = try ProfilePolicy.check(try ConfigParser.parse("client\nremote a\ncipher AES-256-GCM"), bundleFiles: [], options: opt)
+        expect(!r3.usesBFCBC && !r3.needsBFCBCDataCiphers && !r3.needsBFCBCFallback)
+        for stillBad in ["cipher DES-EDE3-CBC", "data-ciphers AES-256-GCM:RC4", "cipher none", "auth MD5", "auth BF-CBC"] {
+            expectThrows(stillBad) { _ = try ProfilePolicy.check(try ConfigParser.parse("client\nremote a\n" + stillBad), bundleFiles: [], options: opt) }
+        }
+    }
+    test("POL-60", "allowScriptSecurity permits script-security 0..3 while still refusing invalid values and script directives") {
+        let opt = ProfilePolicy.Options(allowScriptSecurity: true)
+        for ok in ["script-security 0", "script-security 1", "script-security 2", "script-security 3"] {
+            expect((try? ProfilePolicy.check(try ConfigParser.parse("client\nremote a\n" + ok), bundleFiles: [], options: opt)) != nil, ok)
+        }
+        for bad in ["script-security -1", "script-security 4", "script-security", "script-security x", "script-security 2 extra",
+                    "script-security 2\nup /bin/sh"] {
+            expectThrows(bad) { _ = try ProfilePolicy.check(try ConfigParser.parse("client\nremote a\n" + bad), bundleFiles: [], options: opt) }
+        }
+    }
     test("POL-38", "a file named twice is checked as everything it is named as") {
         let r = try checked("auth-user-pass f\nkey f", files: ["f"])
         expectEqual(Set(r.fileKinds["f"] ?? []), ["auth-user-pass", "key"])

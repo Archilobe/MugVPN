@@ -210,6 +210,10 @@ public final class ConnectionManager {
     public var dnsDomains: (Profile) -> [String] = { _ in [] }
     /// Settings > Append to the log.
     public var appendLog: () -> Bool = { false }
+    /// Settings > Allow legacy BF-CBC cipher.
+    public var allowBFCBC: () -> Bool = { false }
+    /// Settings > Allow script-security in profiles.
+    public var allowScriptSecurity: () -> Bool = { false }
     /// The protection a connection asks the helper for.
     public var protection: (Profile) -> ProtectionOptions = { _ in ProtectionOptions() }
     public private(set) var active: [String: ActiveConnection] = [:] {
@@ -458,6 +462,8 @@ public final class ConnectionManager {
         bundle.dnsDomains = dnsDomains(profile)
         bundle.profileID = profile.id
         bundle.appendLog = appendLog()
+        bundle.allowBFCBC = allowBFCBC()
+        bundle.allowScriptSecurity = allowScriptSecurity()
         bundle.protection = protection(profile)
         let c = makeConnection(profile)
         c.config = bundle.config

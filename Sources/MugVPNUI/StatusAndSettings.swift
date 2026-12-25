@@ -195,6 +195,11 @@ enum SettingsWindow {
         err.textColor = .systemRed
         err.isHidden = true
 
+        let allowBFCBC = Form.checkbox("allow_bf_cbc", L("Allow legacy BF-CBC cipher"), on: s.allowBFCBC)
+        allowBFCBC.toolTip = L("Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).")
+        let allowScriptSecurity = Form.checkbox("allow_script_security", L("Allow script-security in profiles"), on: s.allowScriptSecurity)
+        allowScriptSecurity.toolTip = L("Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.")
+
         let can = product.capabilities
         var views: [NSView] = [
             Form.label(L("General"), bold: true),
@@ -213,6 +218,8 @@ enum SettingsWindow {
             Form.row(L("Address:"), lock(hostField, .proxy)), Form.row(L("Port:"), lock(portField, .proxy)),
             Form.label(L("Advanced"), bold: true),
             lock(Form.checkbox("log_append", L("Append to the log instead of replacing it"), on: s.logAppend), .logAppend),
+            lock(allowBFCBC, .allowBFCBC),
+            lock(allowScriptSecurity, .allowScriptSecurity),
         ]
         if can.scripts {
             views += [
@@ -246,6 +253,8 @@ enum SettingsWindow {
                 default: n.proxy = .system
                 }
                 n.logAppend = checked(w, "log_append")
+                n.allowBFCBC = checked(w, "allow_bf_cbc")
+                n.allowScriptSecurity = checked(w, "allow_script_security")
                 // (Fields a product does not show keep their values.)
                 if can.scripts {
                     n.preconnectScriptTimeout = int("preconnect_timeout") ?? -1

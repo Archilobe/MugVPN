@@ -281,6 +281,9 @@ final class AppController: NSObject, NSMenuDelegate {
         manager.skipServerCertCheck = { [weak self] p in self?.options.options(p.id).skipServerCertCheck ?? false }
         manager.dnsDomains = { [weak self] p in self?.options.options(p.id).serverDNSDomains ?? [] }
         manager.appendLog = { [weak self] in self?.settingsStore.settings.logAppend ?? false }
+        manager.allowBFCBC = { [weak self] in self?.settingsStore.settings.allowBFCBC ?? false }
+        manager.allowScriptSecurity = { [weak self] in self?.settingsStore.settings.allowScriptSecurity ?? false }
+        store.policyOptions = { [weak self] in self?.settingsStore.settings.policyOptions ?? ProfilePolicy.Options() }
         // Before any start, whichever way it comes (menu, command line, auto-connect, wake): the certificate.
         manager.preflight = { [weak self] p, done in
             guard let self else { return done() }

@@ -24,6 +24,10 @@
 "Add at least one server." = "Προσθέστε τουλάχιστον έναν διακομιστή.";
 "Address:" = "Διεύθυνση:";
 "Advanced" = "Για προχωρημένους";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "Να επιτρέπεται η εισαγωγή και σύνδεση προφίλ με τον παλαιό αλγόριθμο BF-CBC (για παλαιότερους διακομιστές).";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "Να επιτρέπεται η εισαγωγή και σύνδεση προφίλ με script-security 2 ή 3. Το MugVPN συνεχίζει να εκτελεί το OpenVPN σε sandbox και δεν εκτελεί σενάρια OpenVPN.";
+"Allow legacy BF-CBC cipher" = "Να επιτρέπεται ο παλαιός αλγόριθμος BF-CBC";
+"Allow script-security in profiles" = "Να επιτρέπεται το script-security στα προφίλ";
 "Append to the log instead of replacing it" = "Προσθήκη στο τέλος του log αντί για αντικατάσταση";
 "As in Settings" = "Όπως στις Ρυθμίσεις";
 "Ask for a username and password" = "Ερώτηση για όνομα χρήστη και σύνθημα";

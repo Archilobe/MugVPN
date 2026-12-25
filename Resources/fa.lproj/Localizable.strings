@@ -24,6 +24,10 @@
 "Add at least one server." = "دست‌کم یک سرور اضافه کنید.";
 "Address:" = "آدرس:";
 "Advanced" = "پیشرفته";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "اجازه وارد کردن و اتصال پروفایل‌هایی که از رمزنگاری قدیمی BF-CBC استفاده می‌کنند (برای سرورهای قدیمی‌تر).";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "اجازه وارد کردن و اتصال پروفایل‌ها با script-security 2 یا 3. برنامه MugVPN همچنان OpenVPN را در محیط ایزوله اجرا می‌کند و اسکریپت‌های OpenVPN را اجرا نمی‌کند.";
+"Allow legacy BF-CBC cipher" = "اجازه دادن به رمزنگاری قدیمی BF-CBC";
+"Allow script-security in profiles" = "اجازه دادن به script-security در پروفایل‌ها";
 "Append to the log instead of replacing it" = "افزودن به گزارش به‌جای جایگزین کردن آن";
 "As in Settings" = "مانند تنظیمات";
 "Ask for a username and password" = "درخواست نام کاربری و رمز عبور";

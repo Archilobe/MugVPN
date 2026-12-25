@@ -121,7 +121,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN nesbírá žádná data a autorům nic neposílá: žádná analytika, žádný účet. Vaše profily, uložená hesla a protokoly zůstávají na Macu; heslo jde jen na VPN server, pro který je, když si o něj řekne.",
   "MugVPN's authors never sell, use or share any data about you.": "Autoři MugVPN nikdy neprodávají, nepoužívají ani nesdílejí žádná data o vás.",
   "Skip automatic server certificate check": "Přeskočit automatickou kontrolu certifikátu serveru",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nepřidávat remote-cert-tls server, pokud ho profil neuvádí. Jen pro starší servery, jejichž certifikát nemá rozšíření Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nepřidávat remote-cert-tls server, pokud ho profil neuvádí. Jen pro starší servery, jejichž certifikát nemá rozšíření Key Usage.",
+  "Allow legacy BF-CBC cipher": "Povolit starší šifru BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Povolit import a připojování profilů se starší šifrou BF-CBC (pro starší servery).",
+  "Allow script-security in profiles": "Povolit script-security v profilech",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Povolit import a připojování profilů se script-security 2 nebo 3. MugVPN stále spouští OpenVPN v sandboxu a nespouští skripty OpenVPN."
  },
  "de": {
   "OK": "OK",
@@ -245,7 +249,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN sammelt keine Daten und sendet seinen Autoren nichts: keine Analyse, kein Konto. Ihre Profile, gesicherten Passwörter und Protokolle bleiben auf Ihrem Mac; ein Passwort geht nur an den VPN-Server, für den es ist, wenn er danach fragt.",
   "MugVPN's authors never sell, use or share any data about you.": "Die Autoren von MugVPN verkaufen, nutzen oder teilen niemals Daten über Sie.",
   "Skip automatic server certificate check": "Automatische Serverzertifikatsprüfung überspringen",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "remote-cert-tls server nicht hinzufügen, wenn das Profil es auslässt. Nur für ältere Server, deren Zertifikat keine Key-Usage-Erweiterung hat."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "remote-cert-tls server nicht hinzufügen, wenn das Profil es auslässt. Nur für ältere Server, deren Zertifikat keine Key-Usage-Erweiterung hat.",
+  "Allow legacy BF-CBC cipher": "Ältere BF-CBC-Chiffre erlauben",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Importieren und Verbinden von Profilen mit der älteren BF-CBC-Chiffre erlauben (für ältere Server).",
+  "Allow script-security in profiles": "script-security in Profilen erlauben",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Importieren und Verbinden von Profilen mit script-security 2 oder 3 erlauben. MugVPN führt OpenVPN weiterhin in der Sandbox aus und führt keine OpenVPN-Skripte aus."
  },
  "da": {
   "OK": "OK",
@@ -369,7 +377,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN indsamler ingen data og sender intet til sine forfattere: ingen analyse, ingen konto. Dine profiler, gemte adgangskoder og logge bliver på din Mac; en adgangskode går kun til den VPN-server, den er til, når den beder om den.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN's forfattere sælger, bruger eller deler aldrig data om dig.",
   "Skip automatic server certificate check": "Spring automatisk kontrol af servercertifikat over",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Tilføj ikke remote-cert-tls server, når profilen udelader det. Kun til ældre servere, hvis certifikat mangler en Key Usage-udvidelse."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Tilføj ikke remote-cert-tls server, når profilen udelader det. Kun til ældre servere, hvis certifikat mangler en Key Usage-udvidelse.",
+  "Allow legacy BF-CBC cipher": "Tillad ældre BF-CBC-kryptering",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Tillad import og forbindelse for profiler med den ældre BF-CBC-kryptering (til ældre servere).",
+  "Allow script-security in profiles": "Tillad script-security i profiler",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Tillad import og forbindelse for profiler med script-security 2 eller 3. MugVPN kører stadig OpenVPN i sandkasse og kører ikke OpenVPN-scripts."
  },
  "el": {
   "OK": "OK",
@@ -493,7 +505,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "Το MugVPN δεν συλλέγει δεδομένα και δεν στέλνει τίποτα στους δημιουργούς του: καμία ανάλυση, κανένας λογαριασμός. Τα προφίλ, οι αποθηκευμένοι κωδικοί και τα αρχεία καταγραφής μένουν στο Mac σας· ένας κωδικός πηγαίνει μόνο στον διακομιστή VPN για τον οποίο είναι, όταν τον ζητήσει.",
   "MugVPN's authors never sell, use or share any data about you.": "Οι δημιουργοί του MugVPN δεν πωλούν, δεν χρησιμοποιούν και δεν μοιράζονται ποτέ δεδομένα για εσάς.",
   "Skip automatic server certificate check": "Παράλειψη αυτόματου ελέγχου πιστοποιητικού διακομιστή",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Να μην προστίθεται το remote-cert-tls server όταν το παραλείπει το προφίλ. Μόνο για παλαιούς διακομιστές των οποίων το πιστοποιητικό δεν έχει επέκταση Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Να μην προστίθεται το remote-cert-tls server όταν το παραλείπει το προφίλ. Μόνο για παλαιούς διακομιστές των οποίων το πιστοποιητικό δεν έχει επέκταση Key Usage.",
+  "Allow legacy BF-CBC cipher": "Να επιτρέπεται ο παλαιός αλγόριθμος BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Να επιτρέπεται η εισαγωγή και σύνδεση προφίλ με τον παλαιό αλγόριθμο BF-CBC (για παλαιότερους διακομιστές).",
+  "Allow script-security in profiles": "Να επιτρέπεται το script-security στα προφίλ",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Να επιτρέπεται η εισαγωγή και σύνδεση προφίλ με script-security 2 ή 3. Το MugVPN συνεχίζει να εκτελεί το OpenVPN σε sandbox και δεν εκτελεί σενάρια OpenVPN."
  },
  "es": {
   "OK": "Aceptar",
@@ -617,7 +633,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN no recopila datos ni envía nada a sus autores: sin analítica, sin cuenta. Tus perfiles, contraseñas guardadas y registros se quedan en tu Mac; una contraseña solo va al servidor VPN para el que es, cuando la pide.",
   "MugVPN's authors never sell, use or share any data about you.": "Los autores de MugVPN nunca venden, usan ni comparten ningún dato sobre ti.",
   "Skip automatic server certificate check": "Omitir la comprobación automática del certificado del servidor",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "No añadir remote-cert-tls server cuando el perfil lo omite. Solo para servidores antiguos cuyo certificado carece de extensión Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "No añadir remote-cert-tls server cuando el perfil lo omite. Solo para servidores antiguos cuyo certificado carece de extensión Key Usage.",
+  "Allow legacy BF-CBC cipher": "Permitir el cifrado antiguo BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Permitir importar y conectar perfiles que usan el cifrado antiguo BF-CBC (para servidores antiguos).",
+  "Allow script-security in profiles": "Permitir script-security en los perfiles",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Permitir importar y conectar perfiles con script-security 2 o 3. MugVPN sigue ejecutando OpenVPN en un entorno aislado y no ejecuta scripts de OpenVPN."
  },
  "fa": {
   "OK": "تأیید",
@@ -741,7 +761,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN هیچ داده‌ای جمع نمی‌کند و چیزی برای نویسندگانش نمی‌فرستد: نه تحلیل، نه حساب کاربری. پروفایل‌ها، گذرواژه‌های ذخیره‌شده و گزارش‌ها روی Mac شما می‌مانند؛ هر گذرواژه فقط وقتی سرور VPN مربوط به آن بخواهد، برای همان سرور فرستاده می‌شود.",
   "MugVPN's authors never sell, use or share any data about you.": "نویسندگان MugVPN هرگز هیچ داده‌ای دربارهٔ شما را نمی‌فروشند، به کار نمی‌برند یا با کسی به اشتراک نمی‌گذارند.",
   "Skip automatic server certificate check": "رد کردن بررسی خودکار گواهی سرور",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "وقتی نمایه آن را ندارد، remote-cert-tls server اضافه نشود. فقط برای سرورهای قدیمی که گواهی آن‌ها افزونه Key Usage ندارد."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "وقتی نمایه آن را ندارد، remote-cert-tls server اضافه نشود. فقط برای سرورهای قدیمی که گواهی آن‌ها افزونه Key Usage ندارد.",
+  "Allow legacy BF-CBC cipher": "اجازه دادن به رمزنگاری قدیمی BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "اجازه وارد کردن و اتصال پروفایل‌هایی که از رمزنگاری قدیمی BF-CBC استفاده می‌کنند (برای سرورهای قدیمی‌تر).",
+  "Allow script-security in profiles": "اجازه دادن به script-security در پروفایل‌ها",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "اجازه وارد کردن و اتصال پروفایل‌ها با script-security 2 یا 3. برنامه MugVPN همچنان OpenVPN را در محیط ایزوله اجرا می‌کند و اسکریپت‌های OpenVPN را اجرا نمی‌کند."
  },
  "fi": {
   "OK": "OK",
@@ -865,7 +889,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN ei kerää tietoja eikä lähetä mitään tekijöilleen: ei analytiikkaa, ei tiliä. Profiilisi, tallennetut salasanat ja lokit pysyvät Macissasi; salasana menee vain sille VPN-palvelimelle, jota varten se on, kun se pyytää sitä.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN:n tekijät eivät koskaan myy, käytä tai jaa sinua koskevia tietoja.",
   "Skip automatic server certificate check": "Ohita palvelinvarmenteen automaattinen tarkistus",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Älä lisää asetusta remote-cert-tls server, kun profiili jättää sen pois. Vain vanhoille palvelimille, joiden varmenteesta puuttuu Key Usage -laajennus."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Älä lisää asetusta remote-cert-tls server, kun profiili jättää sen pois. Vain vanhoille palvelimille, joiden varmenteesta puuttuu Key Usage -laajennus.",
+  "Allow legacy BF-CBC cipher": "Salli vanha BF-CBC-salaus",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Salli vanhaa BF-CBC-salausta käyttävien profiilien tuonti ja yhdistäminen (vanhemmille palvelimille).",
+  "Allow script-security in profiles": "Salli script-security profiileissa",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Salli profiilien tuonti ja yhdistäminen, joissa on script-security 2 tai 3. MugVPN ajaa silti OpenVPN:ää hiekkalaatikossa eikä suorita OpenVPN-skriptejä."
  },
  "fr": {
   "OK": "OK",
@@ -989,7 +1017,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN ne collecte aucune donnée et n’envoie rien à ses auteurs : pas d’analyse, pas de compte. Vos profils, mots de passe enregistrés et journaux restent sur votre Mac ; un mot de passe ne va qu’au serveur VPN auquel il est destiné, quand il le demande.",
   "MugVPN's authors never sell, use or share any data about you.": "Les auteurs de MugVPN ne vendent, n’utilisent ni ne partagent jamais aucune donnée vous concernant.",
   "Skip automatic server certificate check": "Ignorer la vérification automatique du certificat du serveur",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ne pas ajouter remote-cert-tls server lorsque le profil l'omet. Uniquement pour les anciens serveurs dont le certificat n'a pas d'extension Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ne pas ajouter remote-cert-tls server lorsque le profil l'omet. Uniquement pour les anciens serveurs dont le certificat n'a pas d'extension Key Usage.",
+  "Allow legacy BF-CBC cipher": "Autoriser l’ancien chiffrement BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Autoriser l’importation et la connexion de profils utilisant l’ancien chiffrement BF-CBC (pour les anciens serveurs).",
+  "Allow script-security in profiles": "Autoriser script-security dans les profils",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Autoriser l’importation et la connexion de profils avec script-security 2 ou 3. MugVPN continue d’exécuter OpenVPN en bac à sable et n’exécute pas les scripts OpenVPN."
  },
  "it": {
   "OK": "OK",
@@ -1113,7 +1145,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN non raccoglie dati e non invia nulla ai suoi autori: niente analisi, nessun account. I tuoi profili, le password salvate e i registri restano sul Mac; una password va solo al server VPN a cui è destinata, quando la chiede.",
   "MugVPN's authors never sell, use or share any data about you.": "Gli autori di MugVPN non vendono, usano o condividono mai alcun dato su di te.",
   "Skip automatic server certificate check": "Salta il controllo automatico del certificato del server",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Non aggiungere remote-cert-tls server quando il profilo lo omette. Solo per server datati il cui certificato non ha l'estensione Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Non aggiungere remote-cert-tls server quando il profilo lo omette. Solo per server datati il cui certificato non ha l'estensione Key Usage.",
+  "Allow legacy BF-CBC cipher": "Consenti la cifratura legacy BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Consenti l’importazione e la connessione di profili che usano la cifratura legacy BF-CBC (per server meno recenti).",
+  "Allow script-security in profiles": "Consenti script-security nei profili",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Consenti l’importazione e la connessione di profili con script-security 2 o 3. MugVPN esegue comunque OpenVPN in sandbox e non esegue gli script di OpenVPN."
  },
  "ja": {
   "OK": "OK",
@@ -1237,7 +1273,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPNはデータを収集せず、作者に何も送りません。分析もアカウントもありません。プロファイル、保存したパスワード、ログはMacに残ります。パスワードは、それを使うVPNサーバが求めたときにだけ、そのサーバに送られます。",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPNの作者は、あなたに関するデータを販売、利用、共有することはありません。",
   "Skip automatic server certificate check": "サーバー証明書の自動検証をスキップ",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "プロファイルに指定がない場合でも remote-cert-tls server を自動追加しません。Key Usage 拡張のない古いサーバー専用です。"
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "プロファイルに指定がない場合でも remote-cert-tls server を自動追加しません。Key Usage 拡張のない古いサーバー専用です。",
+  "Allow legacy BF-CBC cipher": "旧式の BF-CBC 暗号を許可",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "旧式の BF-CBC 暗号を使用するプロファイルのインポートと接続を許可します（古いサーバー向け）。",
+  "Allow script-security in profiles": "プロファイル内の script-security を許可",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "script-security 2 または 3 を含むプロファイルのインポートと接続を許可します。MugVPN は引き続き OpenVPN をサンドボックス内で実行し、OpenVPN スクリプトは実行しません。"
  },
  "ko": {
   "OK": "확인",
@@ -1361,7 +1401,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN은 데이터를 수집하지 않으며 작성자에게 아무것도 보내지 않습니다. 분석도 계정도 없습니다. 프로필, 저장된 암호, 로그는 Mac에 남고, 암호는 해당 VPN 서버가 요청할 때 그 서버에만 전송됩니다.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN 작성자는 사용자에 관한 데이터를 절대 판매, 사용 또는 공유하지 않습니다.",
   "Skip automatic server certificate check": "자동 서버 인증서 검사 건너뛰기",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "프로필에 없을 때 remote-cert-tls server를 자동으로 추가하지 않습니다. Key Usage 확장이 없는 구형 서버 전용입니다."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "프로필에 없을 때 remote-cert-tls server를 자동으로 추가하지 않습니다. Key Usage 확장이 없는 구형 서버 전용입니다.",
+  "Allow legacy BF-CBC cipher": "구형 BF-CBC 암호화 허용",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "구형 BF-CBC 암호화를 사용하는 프로필의 가져오기 및 연결을 허용합니다(구형 서버용).",
+  "Allow script-security in profiles": "프로필의 script-security 허용",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "script-security 2 또는 3이 포함된 프로필의 가져오기 및 연결을 허용합니다. MugVPN은 계속 OpenVPN을 샌드박스에서 실행하며 OpenVPN 스크립트를 실행하지 않습니다."
  },
  "nl": {
   "OK": "OK",
@@ -1485,7 +1529,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN verzamelt geen gegevens en stuurt niets naar de makers: geen analyse, geen account. Je profielen, bewaarde wachtwoorden en logboeken blijven op je Mac; een wachtwoord gaat alleen naar de VPN-server waarvoor het is, als die erom vraagt.",
   "MugVPN's authors never sell, use or share any data about you.": "De makers van MugVPN verkopen, gebruiken of delen nooit gegevens over jou.",
   "Skip automatic server certificate check": "Automatische controle van servercertificaat overslaan",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Voeg remote-cert-tls server niet toe wanneer het profiel dit weglaat. Alleen voor verouderde servers waarvan het certificaat geen Key Usage-extensie heeft."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Voeg remote-cert-tls server niet toe wanneer het profiel dit weglaat. Alleen voor verouderde servers waarvan het certificaat geen Key Usage-extensie heeft.",
+  "Allow legacy BF-CBC cipher": "Verouderde BF-CBC-versleuteling toestaan",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Importeren en verbinden toestaan voor profielen met de verouderde BF-CBC-versleuteling (voor oudere servers).",
+  "Allow script-security in profiles": "script-security in profielen toestaan",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Importeren en verbinden toestaan voor profielen met script-security 2 of 3. MugVPN blijft OpenVPN in een sandbox uitvoeren en voert geen OpenVPN-scripts uit."
  },
  "nb": {
   "OK": "OK",
@@ -1609,7 +1657,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN samler ingen data og sender ingenting til forfatterne: ingen analyse, ingen konto. Profilene, de lagrede passordene og loggene blir på Macen; et passord går bare til VPN-serveren det er for, når den ber om det.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPNs forfattere selger, bruker eller deler aldri data om deg.",
   "Skip automatic server certificate check": "Hopp over automatisk kontroll av tjenersertifikat",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ikke legg til remote-cert-tls server når profilen utelater det. Bare for eldre tjenere der sertifikatet mangler en Key Usage-utvidelse."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Ikke legg til remote-cert-tls server når profilen utelater det. Bare for eldre tjenere der sertifikatet mangler en Key Usage-utvidelse.",
+  "Allow legacy BF-CBC cipher": "Tillat eldre BF-CBC-chiffer",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Tillat import og tilkobling av profiler som bruker det eldre BF-CBC-chifferet (for eldre servere).",
+  "Allow script-security in profiles": "Tillat script-security i profiler",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Tillat import og tilkobling av profiler med script-security 2 eller 3. MugVPN kjører fortsatt OpenVPN i sandkasse og kjører ikke OpenVPN-skript."
  },
  "pl": {
   "OK": "OK",
@@ -1733,7 +1785,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN nie zbiera danych i nic nie wysyła swoim autorom: bez analityki, bez konta. Profile, zapisane hasła i dzienniki zostają na Macu; hasło trafia tylko do serwera VPN, dla którego jest, gdy ten o nie poprosi.",
   "MugVPN's authors never sell, use or share any data about you.": "Autorzy MugVPN nigdy nie sprzedają, nie wykorzystują ani nie udostępniają żadnych danych o Tobie.",
   "Skip automatic server certificate check": "Pomiń automatyczną weryfikację certyfikatu serwera",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nie dodawaj remote-cert-tls server, gdy profil go nie zawiera. Tylko dla starszych serwerów, których certyfikat nie ma rozszerzenia Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Nie dodawaj remote-cert-tls server, gdy profil go nie zawiera. Tylko dla starszych serwerów, których certyfikat nie ma rozszerzenia Key Usage.",
+  "Allow legacy BF-CBC cipher": "Zezwól na starszy szyfr BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Zezwól na importowanie i łączenie profili używających starszego szyfru BF-CBC (dla starszych serwerów).",
+  "Allow script-security in profiles": "Zezwól na script-security w profilach",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Zezwól na importowanie i łączenie profili z script-security 2 lub 3. MugVPN nadal uruchamia OpenVPN w piaskownicy i nie uruchamia skryptów OpenVPN."
  },
  "pt-BR": {
   "OK": "OK",
@@ -1857,7 +1913,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "O MugVPN não coleta dados e não envia nada aos seus autores: sem análise, sem conta. Seus perfis, senhas salvas e registros ficam no seu Mac; uma senha só vai para o servidor VPN a que se destina, quando ele a pede.",
   "MugVPN's authors never sell, use or share any data about you.": "Os autores do MugVPN nunca vendem, usam ou compartilham dados sobre você.",
   "Skip automatic server certificate check": "Ignorar verificação automática do certificado do servidor",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Não adicionar remote-cert-tls server quando o perfil o omite. Apenas para servidores antigos cujo certificado não possui extensão Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Não adicionar remote-cert-tls server quando o perfil o omite. Apenas para servidores antigos cujo certificado não possui extensão Key Usage.",
+  "Allow legacy BF-CBC cipher": "Permitir cifra legada BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Permitir importar e conectar perfis que usam a cifra legada BF-CBC (para servidores antigos).",
+  "Allow script-security in profiles": "Permitir script-security nos perfis",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Permitir importar e conectar perfis com script-security 2 ou 3. O MugVPN continua executando o OpenVPN em sandbox e não executa scripts do OpenVPN."
  },
  "ru": {
   "OK": "ОК",
@@ -1981,7 +2041,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN не собирает данных и ничего не отправляет своим авторам: ни аналитики, ни учётной записи. Ваши профили, сохранённые пароли и журналы остаются на Mac; пароль уходит только тому VPN-серверу, для которого он предназначен, когда сервер его запрашивает.",
   "MugVPN's authors never sell, use or share any data about you.": "Авторы MugVPN никогда не продают, не используют и не передают никакие данные о вас.",
   "Skip automatic server certificate check": "Пропускать автоматическую проверку сертификата сервера",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не добавлять remote-cert-tls server, если его нет в профиле. Только для устаревших серверов, у сертификата которых нет расширения Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не добавлять remote-cert-tls server, если его нет в профиле. Только для устаревших серверов, у сертификата которых нет расширения Key Usage.",
+  "Allow legacy BF-CBC cipher": "Разрешить устаревший шифр BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Разрешить импорт и подключение профилей с устаревшим шифром BF-CBC (для старых серверов).",
+  "Allow script-security in profiles": "Разрешить script-security в профилях",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Разрешить импорт и подключение профилей со script-security 2 или 3. MugVPN по-прежнему запускает OpenVPN в песочнице и не выполняет скрипты OpenVPN."
  },
  "sv": {
   "OK": "OK",
@@ -2105,7 +2169,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN samlar inga data och skickar inget till sina upphovspersoner: ingen analys, inget konto. Dina profiler, sparade lösenord och loggar stannar på din Mac; ett lösenord går bara till den VPN-server det är till för, när den ber om det.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN:s upphovspersoner säljer, använder eller delar aldrig några data om dig.",
   "Skip automatic server certificate check": "Hoppa över automatisk kontroll av servercertifikat",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Lägg inte till remote-cert-tls server när profilen utelämnar det. Endast för äldre servrar vars certifikat saknar Key Usage-tillägg."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Lägg inte till remote-cert-tls server när profilen utelämnar det. Endast för äldre servrar vars certifikat saknar Key Usage-tillägg.",
+  "Allow legacy BF-CBC cipher": "Tillåt äldre BF-CBC-chiffer",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Tillåt import och anslutning av profiler som använder det äldre BF-CBC-chiffret (för äldre servrar).",
+  "Allow script-security in profiles": "Tillåt script-security i profiler",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Tillåt import och anslutning av profiler med script-security 2 eller 3. MugVPN kör fortfarande OpenVPN i sandlåda och kör inte OpenVPN-skript."
  },
  "tr": {
   "OK": "Tamam",
@@ -2229,7 +2297,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN veri toplamaz ve yazarlarına hiçbir şey göndermez: analiz yok, hesap yok. Profilleriniz, kaydedilmiş parolalarınız ve günlükleriniz Mac’inizde kalır; bir parola yalnızca ait olduğu VPN sunucusu istediğinde ona gider.",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN’in yazarları sizinle ilgili hiçbir veriyi asla satmaz, kullanmaz veya paylaşmaz.",
   "Skip automatic server certificate check": "Otomatik sunucu sertifikası denetimini atla",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Profilde yer almadığında remote-cert-tls server ekleme. Yalnızca sertifikasında Key Usage uzantısı olmayan eski sunucular içindir."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Profilde yer almadığında remote-cert-tls server ekleme. Yalnızca sertifikasında Key Usage uzantısı olmayan eski sunucular içindir.",
+  "Allow legacy BF-CBC cipher": "Eski BF-CBC şifrelemesine izin ver",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Eski BF-CBC şifrelemesini kullanan profilleri içe aktarmaya ve bağlamaya izin ver (eski sunucular için).",
+  "Allow script-security in profiles": "Profillerde script-security seçeneğine izin ver",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "script-security 2 veya 3 içeren profilleri içe aktarmaya ve bağlamaya izin ver. MugVPN, OpenVPN'i yine korumalı alanda çalıştırır ve OpenVPN betiklerini çalıştırmaz."
  },
  "uk": {
   "OK": "OK",
@@ -2353,7 +2425,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN не збирає даних і нічого не надсилає своїм авторам: ні аналітики, ні облікового запису. Ваші профілі, збережені паролі та журнали залишаються на Mac; пароль надходить лише тому VPN-серверу, для якого він призначений, коли сервер його запитує.",
   "MugVPN's authors never sell, use or share any data about you.": "Автори MugVPN ніколи не продають, не використовують і не передають жодних даних про вас.",
   "Skip automatic server certificate check": "Пропускати автоматичну перевірку сертифіката сервера",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не додавати remote-cert-tls server, якщо його немає в профілі. Лише для застарілих серверів, сертифікат яких не має розширення Key Usage."
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "Не додавати remote-cert-tls server, якщо його немає в профілі. Лише для застарілих серверів, сертифікат яких не має розширення Key Usage.",
+  "Allow legacy BF-CBC cipher": "Дозволити застарілий шифр BF-CBC",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "Дозволити імпорт і підключення профілів із застарілим шифром BF-CBC (для старих серверів).",
+  "Allow script-security in profiles": "Дозволити script-security у профілях",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "Дозволити імпорт і підключення профілів зі script-security 2 або 3. MugVPN і надалі запускає OpenVPN у пісочниці та не виконує скрипти OpenVPN."
  },
  "zh-Hans": {
   "OK": "好",
@@ -2477,7 +2553,11 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN 不收集任何数据，也不向其作者发送任何内容：没有分析，没有账户。你的配置文件、已存储的密码和日志都留在你的 Mac 上；密码只会在对应的 VPN 服务器要求时发送给该服务器。",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者绝不出售、使用或共享任何关于你的数据。",
   "Skip automatic server certificate check": "跳过自动服务器证书检查",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "配置文件未指定时，不自动添加 remote-cert-tls server。仅用于证书缺少 Key Usage 扩展的旧服务器。"
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "配置文件未指定时，不自动添加 remote-cert-tls server。仅用于证书缺少 Key Usage 扩展的旧服务器。",
+  "Allow legacy BF-CBC cipher": "允许旧版 BF-CBC 加密算法",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "允许导入和连接使用旧版 BF-CBC 加密算法的配置文件（适用于旧服务器）。",
+  "Allow script-security in profiles": "允许配置文件包含 script-security",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "允许导入和连接包含 script-security 2 或 3 的配置文件。MugVPN 仍会在沙盒中运行 OpenVPN，且不会执行 OpenVPN 脚本。"
  },
  "zh-Hant": {
   "OK": "好",
@@ -2601,6 +2681,10 @@
   "MugVPN collects no data and sends nothing to its authors: no analytics, no account. Your profiles, saved passwords and logs stay on your Mac; a password goes only to the VPN server it is for, when it asks.": "MugVPN 不收集任何資料，也不向其作者傳送任何內容：沒有分析，沒有帳號。你的描述檔、已儲存的密碼與記錄都留在你的 Mac 上；密碼只會在對應的 VPN 伺服器要求時傳送給該伺服器。",
   "MugVPN's authors never sell, use or share any data about you.": "MugVPN 的作者絕不出售、使用或分享任何關於你的資料。",
   "Skip automatic server certificate check": "略過自動伺服器憑證檢查",
-  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "設定檔未指定時，不自動加入 remote-cert-tls server。僅適用於憑證缺少 Key Usage 擴充欄位的舊伺服器。"
+  "Do not add remote-cert-tls server when the profile omits it. Only for legacy servers whose certificate lacks a Key Usage extension.": "設定檔未指定時，不自動加入 remote-cert-tls server。僅適用於憑證缺少 Key Usage 擴充欄位的舊伺服器。",
+  "Allow legacy BF-CBC cipher": "允許舊版 BF-CBC 加密演算法",
+  "Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers).": "允許匯入與連線使用舊版 BF-CBC 加密演算法的設定檔（適用於舊伺服器）。",
+  "Allow script-security in profiles": "允許設定檔包含 script-security",
+  "Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts.": "允許匯入與連線包含 script-security 2 或 3 的設定檔。MugVPN 仍會在沙盒中執行 OpenVPN，且不會執行 OpenVPN 指令碼。"
  }
 }

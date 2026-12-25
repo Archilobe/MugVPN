@@ -1,5 +1,6 @@
 import Foundation
 import MugVPNAppCore
+import MugVPNCore
 
 /// An in-memory file tree.
 final class MemFS: ProfileFileSystem {
@@ -508,5 +509,20 @@ func registerProfileTests() {
         expect(SafeFile.read(dir + "/f.ovpn", limit: 100) == nil, "a FIFO")
         expect(Date().timeIntervalSince(t0) < 1, "not waited on")
         expect(SafeFile.read(dir, limit: 100) == nil, "a directory")
+    }
+    test("PRF-40", "importing and saving profiles with BF-CBC and script-security follow policyOptions") {
+        let fs = MemFS()
+        let legacy = "client\ndev tun\nremote r.example.com 1194\ncipher BF-CBC\nscript-security 2\n"
+        fs.add("/D/legacy.ovpn", legacy)
+        let s = store(fs)
+        expectThrows("refused by default") { _ = try s.importProfile(at: "/D/legacy.ovpn") }
+        s.policyOptions = { ProfilePolicy.Options(allowBFCBC: true, allowScriptSecurity: false) }
+        expectThrows("still refused without script-security") { _ = try s.importProfile(at: "/D/legacy.ovpn") }
+        s.policyOptions = { ProfilePolicy.Options(allowBFCBC: true, allowScriptSecurity: true) }
+        let imported = try s.importProfile(at: "/D/legacy.ovpn").profile
+        expectEqual(imported.name, "legacy")
+        try s.save(imported, config: legacy + "verb 4\n")
+        s.policyOptions = { ProfilePolicy.Options() }
+        expectThrows("save refused again when turned off") { try s.save(imported, config: legacy) }
     }
 }

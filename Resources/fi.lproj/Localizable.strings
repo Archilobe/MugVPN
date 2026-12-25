@@ -24,6 +24,10 @@
 "Add at least one server." = "Lisää vähintään yksi palvelin.";
 "Address:" = "Osoite:";
 "Advanced" = "Lisäasetukset";
+"Allow importing and connecting profiles that use the legacy BF-CBC cipher (for older servers)." = "Salli vanhaa BF-CBC-salausta käyttävien profiilien tuonti ja yhdistäminen (vanhemmille palvelimille).";
+"Allow importing and connecting profiles with script-security 2 or 3. MugVPN still runs OpenVPN sandboxed and does not run OpenVPN scripts." = "Salli profiilien tuonti ja yhdistäminen, joissa on script-security 2 tai 3. MugVPN ajaa silti OpenVPN:ää hiekkalaatikossa eikä suorita OpenVPN-skriptejä.";
+"Allow legacy BF-CBC cipher" = "Salli vanha BF-CBC-salaus";
+"Allow script-security in profiles" = "Salli script-security profiileissa";
 "Append to the log instead of replacing it" = "Lisää lokitiedostoon korvaamisen sijaan";
 "As in Settings" = "Kuten asetuksissa";
 "Ask for a username and password" = "Kysy käyttäjänimeä ja salasanaa";

@@ -852,6 +852,14 @@ func registerSplitDNSTests() {
         expectEqual(h.helper.starts.map(\.skipServerCertCheck), [true, false])
         expectEqual(h.helper.starts[0].config, "client\ndev tun\n", "the profile text is not changed")
     }
+    test("MAN-49", "allowBFCBC and allowScriptSecurity flags go into the bundle") {
+        let h = ManagerHarness()
+        h.m.allowBFCBC = { true }
+        h.m.allowScriptSecurity = { true }
+        h.m.connect(h.a)
+        expectEqual(h.helper.starts.first?.allowBFCBC, true)
+        expectEqual(h.helper.starts.first?.allowScriptSecurity, true)
+    }
 }
 
 func registerPersistentAppTests() {
